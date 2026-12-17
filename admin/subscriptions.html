@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscriptions | SGRYCLIP Admin</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080c18;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            padding: 25px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 span {
+            color: #9b6cff;
+        }
+
+        .header p {
+            color: #929bb0;
+            margin-top: 8px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            background: #8047ed;
+            color: white;
+            cursor: pointer;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #131a2b;
+            border: 1px solid #27324a;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            color: #a0a9bd;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            margin-top: 12px;
+            font-size: 27px;
+            color: #a78bfa;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 17px;
+            text-align: left;
+            border-bottom: 1px solid #293248;
+        }
+
+        th {
+            color: #a78bfa;
+            font-size: 13px;
+        }
+
+        td {
+            color: #dce2f0;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .active {
+            background: #064e3b;
+            color: #6ee7b7;
+        }
+
+        .expired {
+            background: #4c1827;
+            color: #fda4af;
+        }
+
+        .pending {
+            background: #493512;
+            color: #fcd34d;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #929bb0;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Subscription <span>Management</span></h1>
+            <p>Manage SGRYCLIP subscription plans and users.</p>
+        </div>
+
+        <button onclick="location.href='dashboard.html'">
+            ← Dashboard
+        </button>
+    </header>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>Total Subscribers</p>
+            <h2 id="totalSubscribers">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Active Subscriptions</p>
+            <h2 id="activeSubscriptions">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Expired Subscriptions</p>
+            <h2 id="expiredSubscriptions">0</h2>
+        </div>
+
+        <div class="card">
+            <p>Pending Payments</p>
+            <h2 id="pendingPayments">0</h2>
+        </div>
+
+    </section>
+
+    <section class="section card">
+
+        <h2>All Subscriptions</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>User Name</th>
+                        <th>Plan</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Expiry Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="subscriptionList">
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No subscriptions available yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <script>
+        const subscriptions = [];
+
+        function loadSubscriptions() {
+            const list = document.getElementById("subscriptionList");
+
+            document.getElementById("totalSubscribers").textContent =
+                subscriptions.length;
+
+            document.getElementById("activeSubscriptions").textContent =
+                subscriptions.filter(s => s.status === "Active").length;
+
+            document.getElementById("expiredSubscriptions").textContent =
+                subscriptions.filter(s => s.status === "Expired").length;
+
+            document.getElementById("pendingPayments").textContent =
+                subscriptions.filter(s => s.status === "Pending").length;
+
+            if (subscriptions.length === 0) {
+                list.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No subscriptions available yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            list.innerHTML = "";
+
+            subscriptions.forEach(user => {
+                const row = document.createElement("tr");
+
+                const values = [
+                    user.id,
+                    user.name,
+                    user.plan,
+                    "₹" + user.price,
+                    user.status,
+                    user.expiry
+                ];
+
+                values.forEach((value, index) => {
+                    const cell = document.createElement("td");
+
+                    if (index === 4) {
+                        const badge = document.createElement("span");
+                        badge.className =
+                            "status " + user.status.toLowerCase();
+                        badge.textContent = user.status;
+                        cell.appendChild(badge);
+                    } else {
+                        cell.textContent = value;
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                list.appendChild(row);
+            });
+        }
+
+        loadSubscriptions();
+    </script>
+
+</body>
+</html>
