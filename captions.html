@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Captions Studio | SGRYCLIP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#080d1b;color:#f4f7ff;padding:18px}
+.container{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:800;color:#16c9ed;text-decoration:none}
+.back{color:#a9b7d0;text-decoration:none;font-size:14px}
+h1{font-size:28px;margin-bottom:9px}
+.intro{color:#91a0bc;font-size:14px;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#101b30;border:1px solid #263956;border-radius:15px;padding:20px}
+h2{font-size:17px;margin-bottom:18px}
+label{display:block;font-size:13px;color:#b5c4dd;margin:16px 0 8px}
+input,select,textarea{
+width:100%;padding:12px;background:#091529;color:white;
+border:1px solid #304563;border-radius:8px;outline:none
+}
+textarea{min-height:125px;resize:vertical;line-height:1.6}
+button{cursor:pointer}
+.primary{
+width:100%;padding:14px;border:0;border-radius:9px;
+background:linear-gradient(90deg,#087df0,#11c7ed);
+color:white;font-weight:bold;margin-top:15px
+}
+.secondary{
+padding:11px 14px;background:#172741;color:#20cfff;
+border:1px solid #304563;border-radius:8px
+}
+.preview{
+background:#050b17;border:1px solid #263956;border-radius:12px;
+padding:22px;min-height:190px;display:flex;align-items:center;
+justify-content:center;text-align:center
+}
+.preview-text{font-size:20px;font-weight:bold;line-height:1.5}
+.output{background:#091529;border:1px solid #263956;border-radius:10px;padding:15px;margin-top:20px}
+.output p{color:#c4d2e8;line-height:1.6;font-size:14px}
+.output h3{font-size:14px;color:#20cfff;margin-bottom:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.status{font-size:13px;color:#ffd27d;margin-top:14px;line-height:1.6}
+@media(max-width:750px){.layout{grid-template-columns:1fr}body{padding:13px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<a href="index.html" class="logo">SGRYCLIP</a>
+<a href="clips.html" class="back">← Back to Clips</a>
+</header>
+
+<h1>AI Captions Studio</h1>
+<p class="intro">Create engaging captions for your short videos.</p>
+
+<div class="layout">
+
+<section class="panel">
+<h2>Caption Settings</h2>
+
+<label for="topic">Video Topic</label>
+<input id="topic" placeholder="Example: Motivational podcast">
+
+<label for="language">Caption Language</label>
+<select id="language">
+<option value="English">English</option>
+<option value="Hindi">Hindi</option>
+<option value="Hinglish">Hinglish</option>
+</select>
+
+<label for="tone">Caption Tone</label>
+<select id="tone">
+<option>Engaging</option>
+<option>Motivational</option>
+<option>Professional</option>
+<option>Funny</option>
+<option>Educational</option>
+</select>
+
+<label for="platform">Social Media Platform</label>
+<select id="platform">
+<option>Instagram Reels</option>
+<option>YouTube Shorts</option>
+<option>Facebook Reels</option>
+</select>
+
+<label for="keywords">Important Keywords</label>
+<input id="keywords" placeholder="AI, motivation, success">
+
+<label for="captionInput">Write or Edit Caption</label>
+<textarea id="captionInput" placeholder="Your caption will appear here..."></textarea>
+
+<button class="primary" id="generateBtn">Generate Sample Caption</button>
+<button class="secondary" id="clearBtn" style="width:100%;margin-top:10px">Clear Caption</button>
+
+<p class="status" id="status">
+Demo mode. Real AI caption generation needs a backend connection.
+</p>
+</section>
+
+<section class="panel">
+<h2>Live Caption Preview</h2>
+
+<div class="preview">
+<div class="preview-text" id="previewText">
+Your amazing video deserves an amazing caption!
+</div>
+</div>
+
+<div class="output">
+<h3>Caption Preview</h3>
+<p id="outputText">Your caption will appear here.</p>
+<div class="actions">
+<button class="secondary" id="copyBtn">Copy Caption</button>
+<button class="secondary" id="downloadBtn">Download TXT</button>
+</div>
+</div>
+
+<div class="output">
+<h3>Publishing Tips</h3>
+<p>• Keep your opening sentence interesting.</p>
+<p>• Use relevant keywords naturally.</p>
+<p>• Add a clear call to action.</p>
+<p>• Use relevant hashtags on your platform.</p>
+</div>
+</section>
+
+</div>
+</div>
+
+<script>
+const input=document.getElementById("captionInput");
+const preview=document.getElementById("previewText");
+const output=document.getElementById("outputText");
+const status=document.getElementById("status");
+
+function updatePreview(){
+const text=input.value.trim()||"Your amazing video deserves an amazing caption!";
+preview.textContent=text;
+output.textContent=text;
+}
+
+input.addEventListener("input",updatePreview);
+
+document.getElementById("generateBtn").addEventListener("click",()=>{
+const topic=document.getElementById("topic").value.trim();
+const language=document.getElementById("language").value;
+const tone=document.getElementById("tone").value;
+const platform=document.getElementById("platform").value;
+const keywords=document.getElementById("keywords").value.trim();
+
+if(!topic){
+status.textContent="Please enter your video topic first.";
+return;
+}
+
+let caption="";
+
+if(language==="Hindi"){
+caption="इस वीडियो में जानिए "+topic+" के बारे में कुछ खास बातें। वीडियो पसंद आए तो अपना विचार जरूर बताएं!";
+}else if(language==="Hinglish"){
+caption="Aaj ke video mein jaaniye "+topic+" ke baare mein kuch interesting baatein! Aapka favourite part comment karo.";
+}else{
+caption="Discover something interesting about "+topic+"! Watch till the end and share your thoughts in the comments.";
+}
+
+if(keywords)caption+=" Keywords: "+keywords+".";
+caption+="\n\nFollow for more amazing content!";
+
+input.value=caption;
+updatePreview();
+status.textContent="Sample caption created for "+platform+" with a "+tone+" tone. Connect an AI backend for real generated captions.";
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+input.value="";
+updatePreview();
+status.textContent="Caption cleared.";
+});
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+if(!input.value.trim()){
+status.textContent="Write a caption first.";
+return;
+}
+try{
+await navigator.clipboard.writeText(input.value);
+status.textContent="Caption copied successfully.";
+}catch(e){
+status.textContent="Copy unavailable. Please select and copy the text manually.";
+}
+});
+
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+if(!input.value.trim()){
+status.textContent="Write a caption first.";
+return;
+}
+const blob=new Blob([input.value],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="sgryclip-caption.txt";
+a.click();
+URL.revokeObjectURL(url);
+status.textContent="Caption text file downloaded.";
+});
+
+updatePreview();
+</script>
+</body>
+</html>
