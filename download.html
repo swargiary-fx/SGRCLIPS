@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download | SGRYCLIP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#070b18;color:#fff;
+ min-height:100vh;padding:22px;
+}
+.container{max-width:950px;margin:auto}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;margin-bottom:35px;
+}
+.logo{font-size:25px;font-weight:800;color:#35d9ff}
+.logo span{color:#fff}
+.back{
+ color:#35d9ff;text-decoration:none;
+ border:1px solid #174c70;padding:10px 15px;
+ border-radius:9px;font-size:13px;
+}
+h1{font-size:30px;margin-bottom:10px}
+.sub{color:#8995b5;margin-bottom:28px;line-height:1.6}
+.card{
+ background:#101a30;border:1px solid #203451;
+ border-radius:17px;padding:24px;margin-bottom:20px;
+}
+.card h2{font-size:19px;margin-bottom:18px}
+label{display:block;color:#aab7d2;font-size:13px;margin:15px 0 8px}
+input,select{
+ width:100%;padding:13px;background:#080f20;
+ color:white;border:1px solid #2b405f;
+ border-radius:9px;outline:none;
+}
+button{
+ border:0;border-radius:9px;padding:14px 20px;
+ font-weight:bold;cursor:pointer;
+}
+.primary{background:linear-gradient(90deg,#087cff,#00d5e9);color:white}
+.secondary{background:#172943;color:#c5d8f5}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+video{width:100%;max-height:350px;background:#050914;border-radius:12px;margin-top:15px}
+.note{
+ background:#18243a;border-left:3px solid #00c9e8;
+ padding:14px;border-radius:8px;
+ color:#aebbd5;font-size:13px;line-height:1.6;
+}
+.status{font-size:13px;color:#42d9ff;margin-top:12px;word-break:break-word}
+footer{text-align:center;color:#64728e;font-size:12px;margin:30px 0}
+@media(max-width:600px){
+ body{padding:15px}
+ h1{font-size:25px}
+ .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">SGRY<span>CLIP</span></div>
+ <a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<h1>Download Center</h1>
+<p class="sub">Manage your video export settings and download your selected file.</p>
+
+<section class="card">
+ <h2>Choose Video File</h2>
+ <label for="videoFile">Select a video from your device</label>
+ <input type="file" id="videoFile" accept="video/*">
+ <video id="videoPreview" controls hidden></video>
+ <p class="status" id="fileStatus">No video selected.</p>
+</section>
+
+<section class="card">
+ <h2>Export Settings</h2>
+
+ <label for="quality">Export Quality</label>
+ <select id="quality">
+  <option value="1080p">1080p Full HD</option>
+  <option value="720p">720p HD</option>
+  <option value="480p">480p</option>
+ </select>
+
+ <label for="format">File Format</label>
+ <select id="format">
+  <option value="original">Original format</option>
+ </select>
+
+ <div class="actions">
+  <button class="primary" id="downloadBtn">Download Selected Video</button>
+  <button class="secondary" id="clearBtn">Clear Selection</button>
+ </div>
+</section>
+
+<div class="note">
+ <strong>Important:</strong> This page downloads the original video selected from your device. The quality setting is a display preference only. AI-generated clip exports, video conversion and quality rendering will work after the SGRYCLIP backend and video-processing service are connected.
+</div>
+
+<footer>© 2026 SGRYCLIP · AI Video Clipping Platform</footer>
+</div>
+
+<script>
+const fileInput=document.getElementById("videoFile");
+const preview=document.getElementById("videoPreview");
+const statusText=document.getElementById("fileStatus");
+const downloadBtn=document.getElementById("downloadBtn");
+const clearBtn=document.getElementById("clearBtn");
+
+let selectedFile=null;
+let objectUrl=null;
+
+fileInput.addEventListener("change",()=>{
+ selectedFile=fileInput.files[0];
+
+ if(!selectedFile){
+  clearSelection();
+  return;
+ }
+
+ if(objectUrl) URL.revokeObjectURL(objectUrl);
+
+ objectUrl=URL.createObjectURL(selectedFile);
+ preview.src=objectUrl;
+ preview.hidden=false;
+
+ statusText.textContent="Selected: "+selectedFile.name;
+});
+
+downloadBtn.addEventListener("click",()=>{
+ if(!selectedFile){
+  statusText.textContent="Please select a video first.";
+  return;
+ }
+
+ const link=document.createElement("a");
+ link.href=objectUrl;
+ link.download=selectedFile.name;
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ statusText.textContent="Your selected original video download has started.";
+});
+
+clearBtn.addEventListener("click",clearSelection);
+
+function clearSelection(){
+ fileInput.value="";
+ selectedFile=null;
+ preview.pause();
+ preview.removeAttribute("src");
+ preview.load();
+ preview.hidden=true;
+
+ if(objectUrl){
+  URL.revokeObjectURL(objectUrl);
+  objectUrl=null;
+ }
+
+ statusText.textContent="No video selected.";
+}
+</script>
+</body>
+</html>
