@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coupons | SGRYCLIP Admin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080c18;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+h1 span { color: #9b6cff; }
+
+.header p {
+    color: #929bb0;
+    margin-top: 8px;
+}
+
+button {
+    border: none;
+    padding: 12px 17px;
+    border-radius: 8px;
+    background: #8047ed;
+    color: white;
+    cursor: pointer;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #131a2b;
+    border: 1px solid #27324a;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.card p { color: #a0a9bd; }
+
+.card h2 {
+    color: #a78bfa;
+    margin-top: 12px;
+}
+
+.section { margin-top: 25px; }
+
+.section h2 { margin-bottom: 20px; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    background: #080c18;
+    border: 1px solid #34415d;
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.table-container { overflow-x: auto; }
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #293248;
+}
+
+th { color: #a78bfa; }
+
+td { font-size: 14px; }
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.active {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.expired {
+    background: #4c1827;
+    color: #fda4af;
+}
+
+.delete-btn {
+    background: #991b1b;
+    padding: 8px 12px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #929bb0;
+}
+
+@media(max-width:600px) {
+    body { padding: 15px; }
+    .header h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>Coupons <span>Management</span></h1>
+        <p>Create and manage SGRYCLIP discount coupons.</p>
+    </div>
+
+    <button onclick="location.href='dashboard.html'">
+        ← Dashboard
+    </button>
+</header>
+
+<section class="stats">
+
+    <div class="card">
+        <p>Total Coupons</p>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Active Coupons</p>
+        <h2 id="active">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Expired Coupons</p>
+        <h2 id="expired">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Total Redemptions</p>
+        <h2 id="redemptions">0</h2>
+    </div>
+
+</section>
+
+<section class="section card">
+
+    <h2>Create New Coupon</h2>
+
+    <form id="couponForm">
+
+        <div class="form-grid">
+
+            <input
+                type="text"
+                id="code"
+                placeholder="Coupon Code"
+                maxlength="20"
+                required
+            >
+
+            <select id="type">
+                <option value="Percentage">Percentage (%)</option>
+                <option value="Fixed">Fixed Amount (₹)</option>
+            </select>
+
+            <input
+                type="number"
+                id="discount"
+                placeholder="Discount Value"
+                min="1"
+                required
+            >
+
+            <input
+                type="number"
+                id="limit"
+                placeholder="Usage Limit"
+                min="1"
+                required
+            >
+
+            <input
+                type="date"
+                id="expiry"
+                required
+            >
+
+        </div>
+
+        <button type="submit">+ Create Coupon</button>
+
+    </form>
+
+</section>
+
+<section class="section card">
+
+    <h2>All Coupons</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Coupon Code</th>
+                    <th>Discount</th>
+                    <th>Usage Limit</th>
+                    <th>Redemptions</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="couponList">
+                <tr>
+                    <td colspan="7" class="empty">
+                        No coupons created yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<script>
+let coupons = [];
+
+function renderCoupons() {
+    const list = document.getElementById("couponList");
+    const today = new Date().toISOString().split("T")[0];
+
+    const activeCoupons = coupons.filter(c => c.expiry >= today);
+
+    document.getElementById("total").textContent =
+        coupons.length;
+
+    document.getElementById("active").textContent =
+        activeCoupons.length;
+
+    document.getElementById("expired").textContent =
+        coupons.length - activeCoupons.length;
+
+    document.getElementById("redemptions").textContent =
+        coupons.reduce((sum, c) => sum + c.used, 0);
+
+    list.innerHTML = "";
+
+    if (!coupons.length) {
+        list.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    No coupons created yet.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    coupons.forEach((coupon, index) => {
+        const isActive = coupon.expiry >= today;
+        const row = document.createElement("tr");
+
+        const values = [
+            coupon.code,
+            coupon.type === "Percentage"
+                ? coupon.discount + "%"
+                : "₹" + coupon.discount,
+            coupon.limit,
+            coupon.used,
+            coupon.expiry
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+
+        badge.className = "status " +
+            (isActive ? "active" : "expired");
+
+        badge.textContent = isActive ? "Active" : "Expired";
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.addEventListener("click", () => {
+            if (confirm("Delete this coupon?")) {
+                coupons.splice(index, 1);
+                renderCoupons();
+            }
+        });
+
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        list.appendChild(row);
+    });
+}
+
+document.getElementById("couponForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const code = document.getElementById("code")
+        .value.trim().toUpperCase();
+
+    const type = document.getElementById("type").value;
+    const discount = Number(
+        document.getElementById("discount").value
+    );
+
+    const limit = Number(
+        document.getElementById("limit").value
+    );
+
+    const expiry = document.getElementById("expiry").value;
+
+    if (coupons.some(c => c.code === code)) {
+        alert("Coupon already exists!");
+        return;
+    }
+
+    if (
+        !code ||
+        discount <= 0 ||
+        limit <= 0 ||
+        !expiry ||
+        (type === "Percentage" && discount > 100) ||
+        expiry < new Date().toISOString().split("T")[0]
+    ) {
+        alert("Please enter valid coupon details.");
+        return;
+    }
+
+    coupons.push({
+        code,
+        type,
+        discount,
+        limit,
+        used: 0,
+        expiry
+    });
+
+    this.reset();
+    renderCoupons();
+
+    alert("Coupon created successfully!");
+});
+
+renderCoupons();
+</script>
+
+</body>
+</html>
