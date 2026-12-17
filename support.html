@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help & Support | SGRYCLIP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#070b18;color:#fff;font-family:Arial,sans-serif;padding:22px}
+.container{max-width:950px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:800;color:#35d9ff}
+.logo span{color:#fff}
+.back{color:#35d9ff;text-decoration:none;border:1px solid #174c70;padding:10px 14px;border-radius:9px}
+h1{font-size:30px;margin-bottom:10px}
+.subtitle{color:#8995b5;margin-bottom:25px;line-height:1.6}
+.hero{background:linear-gradient(120deg,#102c50,#10213b);border:1px solid #245078;border-radius:17px;padding:28px;margin-bottom:25px}
+.hero h2{font-size:22px;margin-bottom:10px}
+.hero p{color:#b1c4df;line-height:1.6;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:25px}
+.card{background:#101a30;border:1px solid #203451;border-radius:15px;padding:22px}
+.card h2{font-size:18px;margin-bottom:12px}
+.card p{color:#8995b5;font-size:13px;line-height:1.6}
+.faq{background:#101a30;border:1px solid #203451;border-radius:12px;margin-bottom:12px;padding:18px}
+summary{cursor:pointer;font-weight:bold;font-size:14px}
+details p{color:#9aabc9;font-size:13px;line-height:1.7;margin-top:13px}
+label{display:block;color:#aab7d2;font-size:13px;margin:15px 0 8px}
+input,textarea,select{width:100%;padding:13px;background:#080f20;color:white;border:1px solid #2b405f;border-radius:9px;outline:none;font-family:Arial}
+textarea{min-height:110px;resize:vertical}
+button{padding:14px 20px;border:0;border-radius:9px;background:linear-gradient(90deg,#087cff,#00d5e9);color:white;font-weight:bold;cursor:pointer;margin-top:18px}
+.note{color:#91a3c3;font-size:12px;line-height:1.6;margin-top:12px}
+#message{color:#35d9ff;font-size:13px;margin-top:15px}
+footer{text-align:center;color:#64728e;font-size:12px;margin:30px 0}
+@media(max-width:650px){body{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:25px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">SGRY<span>CLIP</span></div>
+ <a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<h1>Help & Support</h1>
+<p class="subtitle">Find answers and get help with your SGRYCLIP experience.</p>
+
+<section class="hero">
+ <h2>How can we help you?</h2>
+ <p>Explore common questions about video uploads, clips, editing, subscriptions and your account.</p>
+</section>
+
+<section class="grid">
+ <div class="card">
+  <h2>🎬 Video Upload</h2>
+  <p>Learn about supported video files and uploading your own videos.</p>
+ </div>
+ <div class="card">
+  <h2>✂️ Clip Creation</h2>
+  <p>Understand how the planned AI clipping and editing features will work.</p>
+ </div>
+ <div class="card">
+  <h2>💳 Subscription</h2>
+  <p>Learn about Free, Monthly and Yearly plan options.</p>
+ </div>
+ <div class="card">
+  <h2>👤 Account</h2>
+  <p>Get help with profile settings and account preferences.</p>
+ </div>
+</section>
+
+<h2 style="margin-bottom:17px">Frequently Asked Questions</h2>
+
+<details class="faq">
+ <summary>What is SGRYCLIP?</summary>
+ <p>SGRYCLIP is an AI video-clipping platform concept designed to help creators identify interesting moments and create short-form clips.</p>
+</details>
+
+<details class="faq">
+ <summary>How many clips can I create?</summary>
+ <p>The planned workflow supports up to 10 clips from one source video. Actual processing requires the AI backend.</p>
+</details>
+
+<details class="faq">
+ <summary>Does SGRYCLIP support Hindi?</summary>
+ <p>Yes. Hindi and English support are part of the planned platform features.</p>
+</details>
+
+<details class="faq">
+ <summary>Are payments working?</summary>
+ <p>No. The current payment page is a demo. A secure payment gateway and backend verification are still required.</p>
+</details>
+
+<details class="faq">
+ <summary>Can I upload any video URL?</summary>
+ <p>Use only videos you own or have permission to process. Platform restrictions and copyright rules still apply.</p>
+</details>
+
+<section class="card" style="margin-top:25px">
+ <h2>Contact Support</h2>
+ <p>Send a message about your issue. This demo currently prepares your message in your email app.</p>
+
+ <form id="supportForm">
+  <label for="name">Your Name</label>
+  <input id="name" type="text" placeholder="Enter your name" required>
+
+  <label for="email">Email Address</label>
+  <input id="email" type="email" placeholder="Enter your email" required>
+
+  <label for="topic">Support Topic</label>
+  <select id="topic">
+   <option>Video Upload</option>
+   <option>Clip Creation</option>
+   <option>Account</option>
+   <option>Subscription</option>
+   <option>Other</option>
+  </select>
+
+  <label for="details">Describe Your Issue</label>
+  <textarea id="details" placeholder="Write your message..." required></textarea>
+
+  <button type="submit">Prepare Support Email</button>
+  <p class="note">No support email address is configured yet. Add your official support address before using this form.</p>
+  <p id="message"></p>
+ </form>
+</section>
+
+<footer>© 2026 SGRYCLIP · Help Center</footer>
+</div>
+
+<script>
+document.getElementById("supportForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const topic=document.getElementById("topic").value;
+ const details=document.getElementById("details").value.trim();
+
+ const message="Name: "+name+
+ "\nEmail: "+email+
+ "\nTopic: "+topic+
+ "\nIssue: "+details;
+
+ const subject=encodeURIComponent("SGRYCLIP Support - "+topic);
+ const body=encodeURIComponent(message);
+
+ document.getElementById("message").textContent=
+ "Opening your email app. The message will not be sent automatically.";
+
+ window.location.href="mailto:?subject="+subject+"&body="+body;
+});
+</script>
+
+</body>
+</html>
