@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | SGRYCLIP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ background:#070b18;color:#fff;
+ font-family:Arial,sans-serif;
+}
+.container{width:100%;max-width:430px}
+.logo{text-align:center;font-size:30px;font-weight:800;color:#35d9ff;margin-bottom:10px}
+.logo span{color:#fff}
+.subtitle{text-align:center;color:#8995b5;font-size:13px;margin-bottom:30px}
+.card{
+ background:#101a30;border:1px solid #203451;
+ border-radius:18px;padding:30px;
+ box-shadow:0 15px 50px #0005;
+}
+h1{text-align:center;font-size:24px;margin-bottom:9px}
+.desc{text-align:center;color:#8995b5;font-size:13px;margin-bottom:25px}
+label{display:block;color:#aab7d2;font-size:13px;margin:16px 0 8px}
+input{
+ width:100%;padding:14px;background:#080f20;
+ color:white;border:1px solid #2b405f;
+ border-radius:9px;outline:none;
+}
+input:focus{border-color:#00c9e8}
+button{
+ width:100%;padding:14px;margin-top:22px;
+ border:0;border-radius:9px;
+ background:linear-gradient(90deg,#087cff,#00d5e9);
+ color:white;font-weight:bold;font-size:14px;cursor:pointer;
+}
+.notice{
+ margin-top:20px;padding:13px;
+ background:#18243a;border-left:3px solid #00c9e8;
+ border-radius:8px;color:#aebbd5;
+ font-size:12px;line-height:1.6;
+}
+#message{font-size:13px;color:#ffbb77;margin-top:15px;text-align:center;line-height:1.5}
+.back{display:block;text-align:center;color:#35d9ff;text-decoration:none;margin-top:22px;font-size:13px}
+footer{text-align:center;color:#64728e;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="logo">SGRY<span>CLIP</span></div>
+<p class="subtitle">ADMIN CONTROL CENTER</p>
+
+<section class="card">
+ <h1>Admin Login</h1>
+ <p class="desc">Sign in to access the administration panel.</p>
+
+ <form id="adminForm">
+  <label for="email">Admin Email</label>
+  <input type="email" id="email" placeholder="Enter admin email" required>
+
+  <label for="password">Password</label>
+  <input type="password" id="password" placeholder="Enter password" required>
+
+  <button type="submit">Sign In to Admin Panel</button>
+  <p id="message"></p>
+ </form>
+
+ <div class="notice">
+  <strong>Security notice:</strong> This is only the login interface. Admin authentication is not connected. Do not enter real passwords here. Secure admin access must be verified by the backend.
+ </div>
+
+ <a href="../index.html" class="back">← Back to Website</a>
+</section>
+
+<footer>© 2026 SGRYCLIP · Admin Security</footer>
+</div>
+
+<script>
+document.getElementById("adminForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ document.getElementById("message").textContent=
+ "Admin authentication is not configured yet. Connect the secure backend before login.";
+});
+</script>
+</body>
+</html>
