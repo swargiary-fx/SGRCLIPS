@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Processing | SGRYCLIP</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080d1b;
+  color: #f4f7ff;
+  min-height: 100vh;
+  padding: 25px;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.logo {
+  color: #20cfff;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.back {
+  color: #a9b7d0;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.main-card {
+  background: linear-gradient(145deg, #111c33, #0c1427);
+  border: 1px solid #243756;
+  border-radius: 22px;
+  padding: 35px;
+  text-align: center;
+  box-shadow: 0 15px 45px #0005;
+}
+
+.ai-icon {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  background: #102c4b;
+  border: 2px solid #13bff0;
+  box-shadow: 0 0 35px #11c7ed35;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px #11c7ed30;
+  }
+  50% {
+    box-shadow: 0 0 40px #11c7ed90;
+  }
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #91a0bc;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.progress-box {
+  background: #091529;
+  border: 1px solid #243756;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: left;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+  font-size: 14px;
+}
+
+#percent {
+  color: #20cfff;
+  font-weight: bold;
+}
+
+.progress-track {
+  height: 10px;
+  background: #233550;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #087df0, #11c7ed);
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+.steps {
+  margin-top: 28px;
+  text-align: left;
+}
+
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #24334c;
+  color: #8d9bb5;
+  font-size: 14px;
+}
+
+.step-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #172741;
+}
+
+.step.active {
+  color: #20cfff;
+}
+
+.step.done {
+  color: #75e6b2;
+}
+
+.info {
+  margin-top: 25px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #10213b;
+  color: #a9bad5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.status {
+  color: #20cfff;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+@media(max-width: 600px) {
+  body { padding: 17px; }
+  .main-card { padding: 22px 17px; }
+  h1 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <header>
+    <a href="index.html" class="logo">SGRYCLIP</a>
+    <a href="dashboard.html" class="back">← Dashboard</a>
+  </header>
+
+  <section class="main-card">
+
+    <div class="ai-icon">✦</div>
+
+    <h1>AI Video Processing</h1>
+
+    <p class="subtitle">
+      SGRYCLIP is preparing your video workflow.
+      Your clips will be generated after backend integration.
+    </p>
+
+    <div class="progress-box">
+
+      <div class="progress-heading">
+        <span id="stage">Ready to start</span>
+        <span id="percent">0%</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+    </div>
+
+    <div class="steps">
+
+      <div class="step" id="step1">
+        <span class="step-icon">1</span>
+        <span>Video upload and source verification</span>
+      </div>
+
+      <div class="step" id="step2">
+        <span class="step-icon">2</span>
+        <span>AI analysis and scene detection</span>
+      </div>
+
+      <div class="step" id="step3">
+        <span class="step-icon">3</span>
+        <span>Interesting moments identification</span>
+      </div>
+
+      <div class="step" id="step4">
+        <span class="step-icon">4</span>
+        <span>Short clips generation</span>
+      </div>
+
+      <div class="step" id="step5">
+        <span class="step-icon">5</span>
+        <span>Captions and subtitles preparation</span>
+      </div>
+
+    </div>
+
+    <p class="status" id="status">
+      Demo interface. AI processing is not connected yet.
+    </p>
+
+    <div class="info">
+      <strong>Note:</strong> This page currently displays the planned
+      processing workflow. It does not analyse or modify a real video.
+      A backend video-processing service is required for actual results.
+    </div>
+
+  </section>
+</div>
+
+<script>
+const steps = [
+  "Verifying video source...",
+  "Preparing AI analysis...",
+  "Identifying interesting moments...",
+  "Preparing clip generation...",
+  "Preparing captions and subtitles..."
+];
+
+let currentStep = 0;
+
+function showDemoProgress() {
+  const progress = document.getElementById("progress");
+  const percent = document.getElementById("percent");
+  const stage = document.getElementById("stage");
+  const status = document.getElementById("status");
+
+  const value = (currentStep + 1) * 20;
+
+  progress.style.width = value + "%";
+  percent.textContent = value + "%";
+  stage.textContent = steps[currentStep];
+
+  document.getElementById("step" + (currentStep + 1))
+    .classList.add("active");
+
+  if (currentStep > 0) {
+    const previous = document.getElementById("step" + currentStep);
+    previous.classList.remove("active");
+    previous.classList.add("done");
+    previous.querySelector(".step-icon").textContent = "✓";
+  }
+
+  currentStep++;
+
+  if (currentStep === 5) {
+    clearInterval(demoTimer);
+    status.textContent =
+      "Demo completed. Connect the backend to process real videos.";
+    stage.textContent = "Demo workflow complete";
+    document.getElementById("step5").classList.add("active");
+  }
+}
+
+const demoTimer = setInterval(showDemoProgress, 1500);
+</script>
+
+</body>
+</html>
