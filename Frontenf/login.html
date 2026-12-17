@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>Login | SGRYCLIP</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  font-family:Inter,sans-serif;
+  color:#f4f8ff;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(0,130,255,.15),transparent 45%),
+    radial-gradient(ellipse at 85% 85%,rgba(0,229,255,.09),transparent 45%),
+    #050b18;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.login-wrapper {
+  width:100%;
+  max-width:440px;
+}
+
+.logo {
+  text-align:center;
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:-1.5px;
+  margin-bottom:30px;
+}
+
+.logo span {
+  color:#00e5ff;
+  text-shadow:0 0 20px rgba(0,229,255,.4);
+}
+
+.card {
+  padding:38px;
+  border:1px solid rgba(93,166,255,.22);
+  border-radius:20px;
+  background:rgba(12,25,45,.88);
+  backdrop-filter:blur(18px);
+  box-shadow:0 25px 80px rgba(0,0,0,.35);
+}
+
+.tag {
+  display:inline-block;
+  color:#00e5ff;
+  background:rgba(0,180,255,.08);
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:30px;
+  padding:6px 12px;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:18px;
+}
+
+h1 {
+  font-size:29px;
+  letter-spacing:-1px;
+  margin-bottom:8px;
+}
+
+.subtitle {
+  color:#91a3bd;
+  font-size:13px;
+  margin-bottom:28px;
+}
+
+.form-group {
+  margin-bottom:19px;
+}
+
+label {
+  display:block;
+  color:#cbd7e8;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+input {
+  width:100%;
+  padding:14px;
+  border-radius:9px;
+  border:1px solid #263a57;
+  background:#071326;
+  color:white;
+  outline:none;
+  font-size:13px;
+  font-family:inherit;
+}
+
+input:focus {
+  border-color:#00cfff;
+  box-shadow:0 0 0 3px rgba(0,207,255,.09);
+}
+
+input::placeholder {
+  color:#62748d;
+}
+
+.password-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.forgot {
+  color:#00d9ff;
+  font-size:11px;
+}
+
+.remember {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
+  color:#aabbd0;
+}
+
+.remember input {
+  width:14px;
+  height:14px;
+  accent-color:#00cfff;
+}
+
+.submit {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(110deg,#00e5ff,#168cff);
+  color:#00101d;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(0,180,255,.2);
+  margin-top:22px;
+}
+
+.submit:hover {
+  box-shadow:0 0 35px rgba(0,180,255,.4);
+}
+
+.signup {
+  text-align:center;
+  margin-top:24px;
+  color:#91a3bd;
+  font-size:12px;
+}
+
+.signup a {
+  color:#00e5ff;
+  font-weight:700;
+}
+
+.back {
+  text-align:center;
+  margin-top:23px;
+  color:#8294ad;
+  font-size:12px;
+}
+
+.back a:hover {
+  color:#00e5ff;
+}
+
+.message {
+  display:none;
+  margin-top:15px;
+  color:#ffbd75;
+  font-size:12px;
+  line-height:1.5;
+}
+
+@media(max-width:480px) {
+  .card {
+    padding:27px 22px;
+  }
+  h1 {
+    font-size:26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+  <a href="index.html" class="logo">
+    SGRY<span>CLIP</span>
+  </a>
+
+  <div class="card">
+
+    <div class="tag">WELCOME BACK</div>
+
+    <h1>Sign In</h1>
+
+    <p class="subtitle">
+      Login to your SGRYCLIP AI Studio account.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+
+        <div class="password-row">
+          <label for="password">Password</label>
+          <a href="#" class="forgot" id="forgotLink">
+            Forgot password?
+          </a>
+        </div>
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+      </div>
+
+      <label class="remember">
+        <input type="checkbox" id="remember">
+        Remember me
+      </label>
+
+      <button type="submit" class="submit">
+        Login to Account →
+      </button>
+
+      <p class="message" id="message" role="status"></p>
+
+    </form>
+
+    <div class="signup">
+      Don't have an account?
+      <a href="register.html">Create Account</a>
+    </div>
+
+  </div>
+
+  <div class="back">
+    <a href="index.html">← Back to SGRYCLIP Home</a>
+  </div>
+
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  message.style.display = "block";
+  message.textContent =
+    "Login system is not connected yet. Backend authentication will be added next.";
+});
+
+document.getElementById("forgotLink").addEventListener("click", function(event) {
+  event.preventDefault();
+
+  message.style.display = "block";
+  message.textContent =
+    "Password recovery will be available after backend setup.";
+});
+</script>
+
+</body>
+</html>
