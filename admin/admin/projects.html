@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | SGRYCLIP Admin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080c18;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+h1 span {
+    color: #9b6cff;
+}
+
+.header p {
+    color: #929bb0;
+    margin-top: 8px;
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    background: #8047ed;
+    color: white;
+    cursor: pointer;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #131a2b;
+    border: 1px solid #27324a;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    color: #a0a9bd;
+}
+
+.card h2 {
+    color: #a78bfa;
+    margin-top: 12px;
+}
+
+.section {
+    margin-top: 25px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+input, select {
+    background: #080c18;
+    border: 1px solid #34415d;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+}
+
+input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #293248;
+}
+
+th {
+    color: #a78bfa;
+}
+
+td {
+    color: #dce2f0;
+    font-size: 14px;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.completed {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.processing {
+    background: #493512;
+    color: #fcd34d;
+}
+
+.failed {
+    background: #4c1827;
+    color: #fda4af;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #929bb0;
+}
+
+@media(max-width:600px) {
+    body { padding: 15px; }
+    .header h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>Project <span>Management</span></h1>
+        <p>Monitor and manage all user video projects.</p>
+    </div>
+
+    <button onclick="location.href='dashboard.html'">
+        ← Dashboard
+    </button>
+</header>
+
+<section class="stats">
+
+    <div class="card">
+        <p>Total Projects</p>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Completed Projects</p>
+        <h2 id="completed">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Processing Projects</p>
+        <h2 id="processing">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Failed Projects</p>
+        <h2 id="failed">0</h2>
+    </div>
+
+</section>
+
+<section class="section card">
+
+    <h2>All User Projects</h2>
+
+    <div class="toolbar">
+        <input
+            type="search"
+            id="search"
+            placeholder="Search project or user..."
+        >
+
+        <select id="filter">
+            <option value="All">All Status</option>
+            <option value="Completed">Completed</option>
+            <option value="Processing">Processing</option>
+            <option value="Failed">Failed</option>
+        </select>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Project ID</th>
+                    <th>Project Name</th>
+                    <th>User</th>
+                    <th>Video Clips</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+
+            <tbody id="projectList">
+                <tr>
+                    <td colspan="6" class="empty">
+                        No projects available yet.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<script>
+const projects = [];
+
+function renderProjects() {
+    const list = document.getElementById("projectList");
+
+    document.getElementById("total").textContent =
+        projects.length;
+
+    document.getElementById("completed").textContent =
+        projects.filter(p => p.status === "Completed").length;
+
+    document.getElementById("processing").textContent =
+        projects.filter(p => p.status === "Processing").length;
+
+    document.getElementById("failed").textContent =
+        projects.filter(p => p.status === "Failed").length;
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filter = document.getElementById("filter").value;
+
+    const filtered = projects.filter(p => {
+        const matchesSearch =
+            p.name.toLowerCase().includes(search) ||
+            p.user.toLowerCase().includes(search);
+
+        const matchesStatus =
+            filter === "All" || p.status === filter;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    list.innerHTML = "";
+
+    if (!filtered.length) {
+        list.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No matching projects found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    filtered.forEach(project => {
+        const row = document.createElement("tr");
+
+        const values = [
+            project.id,
+            project.name,
+            project.user,
+            project.clips,
+            project.status,
+            project.created
+        ];
+
+        values.forEach((value, index) => {
+            const cell = document.createElement("td");
+
+            if (index === 4) {
+                const badge = document.createElement("span");
+                badge.className =
+                    "status " + project.status.toLowerCase();
+                badge.textContent = project.status;
+                cell.appendChild(badge);
+            } else {
+                cell.textContent = value;
+            }
+
+            row.appendChild(cell);
+        });
+
+        list.appendChild(row);
+    });
+}
+
+document.getElementById("search")
+    .addEventListener("input", renderProjects);
+
+document.getElementById("filter")
+    .addEventListener("change", renderProjects);
+
+renderProjects();
+</script>
+
+</body>
+</html>
