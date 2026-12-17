@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generated Clips | SGRYCLIP</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080d1b;
+  color: #f4f7ff;
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  color: #20cfff;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.back {
+  color: #a9b7d0;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.heading {
+  margin-bottom: 25px;
+}
+
+.heading h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.heading p {
+  color: #91a0bc;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: #111c33;
+  border: 1px solid #243756;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.stat h2 {
+  color: #20cfff;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.stat p {
+  color: #91a0bc;
+  font-size: 13px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.toolbar select {
+  background: #111c33;
+  border: 1px solid #294363;
+  color: white;
+  padding: 11px;
+  border-radius: 8px;
+}
+
+.clip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.clip-card {
+  background: linear-gradient(145deg, #111c33, #0c1427);
+  border: 1px solid #243756;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.thumbnail {
+  height: 190px;
+  background: linear-gradient(145deg, #102c4b, #13213c);
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+  position: relative;
+}
+
+.duration {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: #000b;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.clip-content {
+  padding: 17px;
+}
+
+.clip-content h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.clip-content p {
+  color: #91a0bc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.clip-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.clip-actions a,
+.clip-actions button {
+  flex: 1;
+  text-align: center;
+  padding: 10px 5px;
+  border-radius: 7px;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.preview {
+  background: #087df0;
+  color: white;
+  border: none;
+}
+
+.edit {
+  background: #172b48;
+  color: #20cfff;
+  border: 1px solid #294363;
+}
+
+.empty {
+  display: none;
+  padding: 40px 20px;
+  text-align: center;
+  color: #91a0bc;
+  background: #111c33;
+  border-radius: 15px;
+  border: 1px solid #243756;
+}
+
+.notice {
+  margin-top: 25px;
+  padding: 15px;
+  background: #10213b;
+  border: 1px solid #25415f;
+  border-radius: 12px;
+  color: #a9bad5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media(max-width: 850px) {
+  .clip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  body { padding: 16px; }
+  .clip-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .heading h1 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header>
+  <a href="index.html" class="logo">SGRYCLIP</a>
+  <a href="dashboard.html" class="back">← Dashboard</a>
+</header>
+
+<section class="heading">
+  <h1>Your Generated Clips</h1>
+  <p>Manage, preview and edit your short video clips.</p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <h2 id="totalClips">0</h2>
+    <p>Total Clips</p>
+  </div>
+
+  <div class="stat">
+    <h2>9:16</h2>
+    <p>Short Video Format</p>
+  </div>
+
+  <div class="stat">
+    <h2>HD</h2>
+    <p>Export Quality Setting</p>
+  </div>
+</section>
+
+<section class="toolbar">
+  <h2>All Clips</h2>
+
+  <select id="filter">
+    <option value="all">All Clips</option>
+    <option value="ready">Ready</option>
+    <option value="pending">Pending</option>
+  </select>
+</section>
+
+<section class="clip-grid" id="clipGrid">
+
+  <article class="clip-card" data-status="pending">
+    <div class="thumbnail">
+      🎬
+      <span class="duration">00:45</span>
+    </div>
+    <div class="clip-content">
+      <h3>Clip 01</h3>
+      <p>Sample clip preview card. Real video not generated yet.</p>
+      <div class="clip-actions">
+        <button class="preview" type="button">Preview</button>
+        <a class="edit" href="editor.html">Edit</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="clip-card" data-status="pending">
+    <div class="thumbnail">
+      ✨
+      <span class="duration">00:32</span>
+    </div>
+    <div class="clip-content">
+      <h3>Clip 02</h3>
+      <p>Sample clip preview card. Real video not generated yet.</p>
+      <div class="clip-actions">
+        <button class="preview" type="button">Preview</button>
+        <a class="edit" href="editor.html">Edit</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="clip-card" data-status="pending">
+    <div class="thumbnail">
+      🎥
+      <span class="duration">01:05</span>
+    </div>
+    <div class="clip-content">
+      <h3>Clip 03</h3>
+      <p>Sample clip preview card. Real video not generated yet.</p>
+      <div class="clip-actions">
+        <button class="preview" type="button">Preview</button>
+        <a class="edit" href="editor.html">Edit</a>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<div class="empty" id="empty">
+  No clips available in this category.
+</div>
+
+<div class="notice">
+  <strong>Demo mode:</strong> These are sample cards only.
+  Real clips, previews and downloads will appear after the AI
+  processing backend is connected.
+</div>
+
+</main>
+
+<script>
+const cards = document.querySelectorAll(".clip-card");
+const filter = document.getElementById("filter");
+const empty = document.getElementById("empty");
+
+document.getElementById("totalClips").textContent = cards.length;
+
+filter.addEventListener("change", function() {
+  let visible = 0;
+
+  cards.forEach(card => {
+    const show =
+      filter.value === "all" ||
+      card.dataset.status === filter.value;
+
+    card.style.display = show ? "block" : "none";
+
+    if (show) visible++;
+  });
+
+  empty.style.display = visible === 0 ? "block" : "none";
+});
+
+document.querySelectorAll(".preview").forEach(button => {
+  button.addEventListener("click", () => {
+    alert("Real video preview will be available after backend integration.");
+  });
+});
+</script>
+
+</body>
+</html>
