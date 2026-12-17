@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Users | SGRYCLIP Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#070b18;color:#fff;font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#0c1426;border-right:1px solid #203451;padding:25px 16px}
+.logo{font-size:24px;font-weight:800;color:#35d9ff;margin:0 10px 35px}
+.logo span{color:white}
+.nav-title{font-size:11px;color:#647895;margin:22px 10px 10px}
+.nav a{display:block;text-decoration:none;color:#aab7d2;padding:13px 12px;border-radius:9px;font-size:14px;margin:4px 0}
+.nav a.active,.nav a:hover{background:#142b48;color:#35d9ff}
+.main{flex:1;padding:25px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+h1{font-size:27px}
+.subtitle{color:#8995b5;font-size:13px;margin-top:8px}
+.panel{background:#101a30;border:1px solid #203451;border-radius:15px;padding:22px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
+.stat{background:#101a30;border:1px solid #203451;border-radius:13px;padding:19px}
+.stat p{font-size:13px;color:#8995b5;margin-bottom:12px}
+.stat h2{font-size:25px;color:#35d9ff}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+input,select{background:#080f20;color:white;border:1px solid #2b405f;border-radius:9px;padding:13px;outline:none}
+input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:15px 10px;border-bottom:1px solid #24344e;font-size:13px}
+th{color:#8995b5}
+.empty{text-align:center;color:#8995b5;padding:30px}
+.badge{background:#172f4b;color:#35d9ff;padding:6px 10px;border-radius:20px;font-size:11px}
+.note{font-size:12px;color:#8995b5;line-height:1.6;margin-top:15px}
+footer{text-align:center;color:#64728e;font-size:11px;margin:30px 0}
+.menu-btn{display:none;background:#142b48;color:#35d9ff;border:1px solid #203451;padding:10px;border-radius:8px}
+@media(max-width:900px){.sidebar{width:200px}}
+@media(max-width:650px){
+ .sidebar{display:none;position:fixed;z-index:5;height:100vh;top:0;left:0}
+ .sidebar.open{display:block}
+ .main{padding:16px}
+ .stats{grid-template-columns:1fr}
+ .menu-btn{display:block}
+ h1{font-size:23px}
+ .panel{overflow-x:auto;padding:15px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <div class="logo">SGRY<span>CLIP</span></div>
+ <nav class="nav">
+  <p class="nav-title">MAIN MENU</p>
+  <a href="dashboard.html">▦ Dashboard</a>
+  <a class="active" href="users.html">♙ Users</a>
+  <a href="subscriptions.html">◇ Subscriptions</a>
+  <a href="payments.html">₹ Payments</a>
+  <a href="projects.html">▤ Projects</a>
+  <p class="nav-title">MANAGEMENT</p>
+  <a href="coupons.html">✦ Coupons</a>
+  <a href="analytics.html">▥ Analytics</a>
+  <a href="settings.html">⚙ Settings</a>
+  <p class="nav-title">ACCOUNT</p>
+  <a href="admin-login.html">↪ Logout</a>
+ </nav>
+</aside>
+
+<main class="main">
+ <div class="topbar">
+  <div>
+   <h1>User Management</h1>
+   <p class="subtitle">View and manage SGRYCLIP user accounts.</p>
+  </div>
+  <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+ </div>
+
+ <section class="stats">
+  <div class="stat"><p>Total Users</p><h2 id="total">0</h2></div>
+  <div class="stat"><p>Active Users</p><h2 id="active">0</h2></div>
+  <div class="stat"><p>Blocked Users</p><h2 id="blocked">0</h2></div>
+ </section>
+
+ <section class="panel">
+  <h2>User Accounts</h2>
+  <div class="toolbar">
+   <input type="search" id="search" placeholder="Search by name or email...">
+   <select id="filter">
+    <option value="all">All Accounts</option>
+    <option value="active">Active</option>
+    <option value="blocked">Blocked</option>
+   </select>
+  </div>
+
+  <table>
+   <thead>
+    <tr>
+     <th>USER NAME</th>
+     <th>EMAIL</th>
+     <th>PLAN</th>
+     <th>STATUS</th>
+    </tr>
+   </thead>
+   <tbody id="userRows"></tbody>
+  </table>
+
+  <p class="note">User data is currently empty. Connect the admin API and database to display real registered accounts.</p>
+ </section>
+
+ <footer>© 2026 SGRYCLIP · Admin Control Center</footer>
+</main>
+</div>
+
+<script>
+const users=[];
+
+const rows=document.getElementById("userRows");
+const search=document.getElementById("search");
+const filter=document.getElementById("filter");
+
+function renderUsers(){
+ const query=search.value.toLowerCase();
+ const selected=filter.value;
+
+ const result=users.filter(user=>{
+  const matches=(user.name+" "+user.email).toLowerCase().includes(query);
+  const statusMatches=selected==="all"||user.status===selected;
+  return matches&&statusMatches;
+ });
+
+ rows.innerHTML="";
+
+ if(result.length===0){
+  rows.innerHTML='<tr><td colspan="4" class="empty">No users found.</td></tr>';
+ }else{
+  result.forEach(user=>{
+   const tr=document.createElement("tr");
+   [user.name,user.email,user.plan].forEach(value=>{
+    const td=document.createElement("td");
+    td.textContent=value;
+    tr.appendChild(td);
+   });
+   const status=document.createElement("td");
+   const badge=document.createElement("span");
+   badge.className="badge";
+   badge.textContent=user.status;
+   status.appendChild(badge);
+   tr.appendChild(status);
+   rows.appendChild(tr);
+  });
+ }
+
+ document.getElementById("total").textContent=users.length;
+ document.getElementById("active").textContent=users.filter(u=>u.status==="active").length;
+ document.getElementById("blocked").textContent=users.filter(u=>u.status==="blocked").length;
+}
+
+search.addEventListener("input",renderUsers);
+filter.addEventListener("change",renderUsers);
+
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+renderUsers();
+</script>
+</body>
+</html>
