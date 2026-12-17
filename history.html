@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project History | SGRYCLIP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#070b18;color:#fff;
+ font-family:Arial,sans-serif;padding:22px;
+}
+.container{max-width:1100px;margin:auto}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;margin-bottom:35px;
+}
+.logo{font-size:25px;font-weight:800;color:#35d9ff}
+.logo span{color:#fff}
+.back{
+ color:#35d9ff;text-decoration:none;
+ border:1px solid #174c70;padding:10px 15px;
+ border-radius:9px;font-size:13px;
+}
+h1{font-size:30px;margin-bottom:10px}
+.subtitle{color:#8995b5;line-height:1.6;margin-bottom:25px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-bottom:25px;
+}
+.stat{
+ background:#101a30;border:1px solid #203451;
+ padding:20px;border-radius:14px;
+}
+.stat p{color:#8995b5;font-size:13px;margin-bottom:12px}
+.stat h2{font-size:25px;color:#35d9ff}
+.panel{
+ background:#101a30;border:1px solid #203451;
+ padding:22px;border-radius:16px;
+}
+.toolbar{
+ display:flex;gap:12px;flex-wrap:wrap;
+ margin:18px 0;
+}
+input,select{
+ background:#080f20;color:white;
+ border:1px solid #2b405f;
+ border-radius:9px;padding:13px;
+ outline:none;
+}
+input{flex:1;min-width:180px}
+select{min-width:140px}
+table{width:100%;border-collapse:collapse}
+th,td{
+ padding:16px 12px;text-align:left;
+ border-bottom:1px solid #24344e;
+ font-size:13px;
+}
+th{color:#8fa2c5}
+.empty{
+ text-align:center;padding:55px 15px;color:#8995b5;
+}
+.empty .symbol{font-size:40px;margin-bottom:15px}
+.empty h3{color:white;margin-bottom:10px}
+.primary{
+ display:inline-block;margin-top:18px;
+ background:linear-gradient(90deg,#087cff,#00d5e9);
+ color:white;text-decoration:none;
+ padding:13px 20px;border-radius:9px;font-weight:bold;
+}
+.status{
+ color:#42d9ff;background:#102b42;
+ padding:6px 10px;border-radius:20px;
+ font-size:11px;
+}
+footer{text-align:center;color:#64728e;font-size:12px;margin:30px 0}
+@media(max-width:650px){
+ body{padding:14px}
+ h1{font-size:25px}
+ .stats{grid-template-columns:1fr}
+ .panel{padding:15px;overflow-x:auto}
+ table{min-width:550px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">SGRY<span>CLIP</span></div>
+ <a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<h1>Project History</h1>
+<p class="subtitle">Track your previous video projects and generated clips.</p>
+
+<section class="stats">
+ <div class="stat">
+  <p>Total Projects</p>
+  <h2 id="totalProjects">0</h2>
+ </div>
+ <div class="stat">
+  <p>Videos Processed</p>
+  <h2 id="totalVideos">0</h2>
+ </div>
+ <div class="stat">
+  <p>Clips Created</p>
+  <h2 id="totalClips">0</h2>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>All Projects</h2>
+
+ <div class="toolbar">
+  <input type="search" id="searchInput" placeholder="Search projects...">
+  <select id="statusFilter">
+   <option value="all">All Status</option>
+   <option value="completed">Completed</option>
+   <option value="processing">Processing</option>
+   <option value="failed">Failed</option>
+  </select>
+ </div>
+
+ <table>
+  <thead>
+   <tr>
+    <th>PROJECT NAME</th>
+    <th>DATE</th>
+    <th>CLIPS</th>
+    <th>STATUS</th>
+   </tr>
+  </thead>
+  <tbody id="historyBody"></tbody>
+ </table>
+
+ <div class="empty" id="emptyState">
+  <div class="symbol">📁</div>
+  <h3>No Projects Found</h3>
+  <p>Your project history will appear here after processing videos.</p>
+  <a href="create-project.html" class="primary">+ Create New Project</a>
+ </div>
+</section>
+
+<footer>© 2026 SGRYCLIP · AI Video Clipping Platform</footer>
+</div>
+
+<script>
+/* Demo UI: Real history will come from the backend API. */
+
+const projects = [];
+
+const body = document.getElementById("historyBody");
+const empty = document.getElementById("emptyState");
+const search = document.getElementById("searchInput");
+const filter = document.getElementById("statusFilter");
+
+function renderHistory(){
+ const query = search.value.toLowerCase();
+ const selectedStatus = filter.value;
+
+ const filtered = projects.filter(project=>{
+  const matchesName = project.name.toLowerCase().includes(query);
+  const matchesStatus = selectedStatus === "all" ||
+                        project.status === selectedStatus;
+  return matchesName && matchesStatus;
+ });
+
+ body.innerHTML = "";
+
+ filtered.forEach(project=>{
+  const row = document.createElement("tr");
+
+  const name = document.createElement("td");
+  name.textContent = project.name;
+
+  const date = document.createElement("td");
+  date.textContent = project.date;
+
+  const clips = document.createElement("td");
+  clips.textContent = project.clips;
+
+  const statusCell = document.createElement("td");
+  const badge = document.createElement("span");
+  badge.className = "status";
+  badge.textContent = project.status;
+  statusCell.appendChild(badge);
+
+  row.append(name,date,clips,statusCell);
+  body.appendChild(row);
+ });
+
+ empty.style.display = filtered.length ? "none" : "block";
+
+ document.getElementById("totalProjects").textContent = projects.length;
+ document.getElementById("totalVideos").textContent = projects.length;
+ document.getElementById("totalClips").textContent =
+  projects.reduce((sum,p)=>sum + Number(p.clips || 0),0);
+}
+
+search.addEventListener("input",renderHistory);
+filter.addEventListener("change",renderHistory);
+
+renderHistory();
+</script>
+</body>
+</html>
