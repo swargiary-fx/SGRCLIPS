@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | SGRYCLIP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#070b18;color:#fff;font-family:Arial,sans-serif;padding:22px}
+.container{max-width:850px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:800;color:#35d9ff}
+.logo span{color:#fff}
+.back{color:#35d9ff;text-decoration:none;border:1px solid #174c70;padding:10px 14px;border-radius:9px}
+h1{font-size:30px;margin-bottom:10px}
+.subtitle{color:#8995b5;margin-bottom:25px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#101a30;border:1px solid #203451;border-radius:16px;padding:24px}
+.card h2{font-size:19px;margin-bottom:20px}
+.plan-name{color:#35d9ff;font-size:14px;margin-bottom:12px}
+.price{font-size:34px;font-weight:bold;margin-bottom:8px}
+.muted{color:#8995b5;font-size:13px;line-height:1.6}
+.divider{height:1px;background:#273955;margin:20px 0}
+.row{display:flex;justify-content:space-between;gap:10px;margin:14px 0;font-size:14px}
+.total{font-size:19px;font-weight:bold;color:#35d9ff}
+label{display:block;color:#aab7d2;font-size:13px;margin:15px 0 8px}
+input,select{width:100%;padding:13px;background:#080f20;color:white;border:1px solid #2b405f;border-radius:9px;outline:none}
+button{width:100%;padding:14px;border:0;border-radius:9px;background:linear-gradient(90deg,#087cff,#00d5e9);color:white;font-weight:bold;cursor:pointer;margin-top:20px}
+.notice{background:#18243a;padding:15px;border-left:3px solid #00c9e8;border-radius:8px;color:#aebbd5;font-size:13px;line-height:1.6;margin-top:22px}
+#message{color:#35d9ff;font-size:13px;margin-top:15px;line-height:1.6}
+footer{text-align:center;color:#64728e;font-size:12px;margin:30px 0}
+@media(max-width:650px){body{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:25px}.card{padding:19px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">SGRY<span>CLIP</span></div>
+ <a class="back" href="subscription.html">← Plans</a>
+</header>
+
+<h1>Complete Your Plan</h1>
+<p class="subtitle">Review your selected subscription before continuing.</p>
+
+<div class="grid">
+
+<section class="card">
+ <h2>Order Summary</h2>
+ <p class="plan-name" id="planName">Monthly Plan</p>
+ <div class="price" id="planPrice">₹399</div>
+ <p class="muted" id="billing">Billed monthly</p>
+ <div class="divider"></div>
+ <div class="row"><span>Plan price</span><span id="subtotal">₹399</span></div>
+ <div class="row"><span>Tax</span><span>Included if applicable</span></div>
+ <div class="divider"></div>
+ <div class="row total"><span>Total</span><span id="total">₹399</span></div>
+</section>
+
+<section class="card">
+ <h2>Payment Details</h2>
+
+ <label for="email">Email Address</label>
+ <input type="email" id="email" placeholder="Enter your email">
+
+ <label for="method">Payment Method</label>
+ <select id="method">
+  <option value="UPI">UPI</option>
+  <option value="Card">Debit / Credit Card</option>
+  <option value="Net Banking">Net Banking</option>
+ </select>
+
+ <button id="payButton">Continue to Payment</button>
+ <p id="message"></p>
+</section>
+
+</div>
+
+<div class="notice">
+ <strong>Demo mode:</strong> This page does not collect payment details or charge money. Actual Razorpay checkout, payment verification and subscription activation must be implemented securely through the backend. Never enter card numbers, CVV or UPI PIN on this demo page.
+</div>
+
+<footer>© 2026 SGRYCLIP · Secure payment integration planned</footer>
+</div>
+
+<script>
+const params=new URLSearchParams(window.location.search);
+const savedPlan=localStorage.getItem("sgry_selected_plan")||"Monthly";
+const requestedPlan=params.get("plan");
+const plan=(requestedPlan==="yearly"||requestedPlan==="monthly")
+ ? requestedPlan : savedPlan.toLowerCase();
+
+const plans={
+ monthly:{name:"Monthly Plan",price:399,billing:"Billed monthly"},
+ yearly:{name:"Yearly Plan",price:4999,billing:"Billed yearly"}
+};
+
+const selected=plans[plan]||plans.monthly;
+document.getElementById("planName").textContent=selected.name;
+document.getElementById("planPrice").textContent="₹"+selected.price.toLocaleString("en-IN");
+document.getElementById("billing").textContent=selected.billing;
+document.getElementById("subtotal").textContent="₹"+selected.price.toLocaleString("en-IN");
+document.getElementById("total").textContent="₹"+selected.price.toLocaleString("en-IN");
+
+document.getElementById("payButton").addEventListener("click",()=>{
+ const email=document.getElementById("email").value.trim();
+ const message=document.getElementById("message");
+
+ if(!email||!email.includes("@")){
+  message.textContent="Please enter a valid email address.";
+  return;
+ }
+
+ message.textContent="Demo only: Payment gateway is not connected yet. No payment has been made.";
+});
+</script>
+</body>
+</html>
