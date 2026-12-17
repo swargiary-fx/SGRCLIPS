@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payments | SGRYCLIP Admin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080c18;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    padding: 25px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 span {
+    color: #9b6cff;
+}
+
+.header p {
+    color: #929bb0;
+    margin-top: 8px;
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    background: #8047ed;
+    color: white;
+    cursor: pointer;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #131a2b;
+    border: 1px solid #27324a;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    color: #a0a9bd;
+}
+
+.card h2 {
+    color: #a78bfa;
+    margin-top: 12px;
+}
+
+.section {
+    margin-top: 25px;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #293248;
+}
+
+th {
+    color: #a78bfa;
+}
+
+td {
+    color: #dce2f0;
+    font-size: 14px;
+}
+
+.status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.success {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.pending {
+    background: #493512;
+    color: #fcd34d;
+}
+
+.failed {
+    background: #4c1827;
+    color: #fda4af;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #929bb0;
+}
+
+@media(max-width:600px) {
+    body { padding: 15px; }
+    .header h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>Payment <span>Management</span></h1>
+        <p>Monitor all SGRYCLIP payment transactions.</p>
+    </div>
+
+    <button onclick="location.href='dashboard.html'">
+        ← Dashboard
+    </button>
+</header>
+
+<section class="stats">
+
+    <div class="card">
+        <p>Total Payments</p>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Successful Payments</p>
+        <h2 id="successful">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Pending Payments</p>
+        <h2 id="pending">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Failed Payments</p>
+        <h2 id="failed">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Total Revenue</p>
+        <h2 id="revenue">₹0</h2>
+    </div>
+
+</section>
+
+<section class="section card">
+
+    <h2>Recent Transactions</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>User</th>
+                    <th>Plan</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="paymentList">
+                <tr>
+                    <td colspan="6" class="empty">
+                        No payment records available.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<script>
+const payments = [];
+
+function loadPayments() {
+    const list = document.getElementById("paymentList");
+
+    const successful = payments.filter(
+        p => p.status === "Success"
+    );
+
+    document.getElementById("total").textContent =
+        payments.length;
+
+    document.getElementById("successful").textContent =
+        successful.length;
+
+    document.getElementById("pending").textContent =
+        payments.filter(p => p.status === "Pending").length;
+
+    document.getElementById("failed").textContent =
+        payments.filter(p => p.status === "Failed").length;
+
+    const revenue = successful.reduce(
+        (sum, p) => sum + Number(p.amount), 0
+    );
+
+    document.getElementById("revenue").textContent =
+        "₹" + revenue.toLocaleString("en-IN");
+
+    if (payments.length === 0) {
+        list.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No payment records available.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    list.innerHTML = "";
+
+    payments.forEach(payment => {
+        const row = document.createElement("tr");
+
+        const values = [
+            payment.id,
+            payment.user,
+            payment.plan,
+            "₹" + payment.amount,
+            payment.method
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const statusCell = document.createElement("td");
+        const badge = document.createElement("span");
+
+        badge.className =
+            "status " + payment.status.toLowerCase();
+
+        badge.textContent = payment.status;
+
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+
+        list.appendChild(row);
+    });
+}
+
+loadPayments();
+</script>
+
+</body>
+</html>
