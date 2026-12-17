@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | SGRYCLIP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#070b18;color:#fff;font-family:Arial,sans-serif;padding:22px}
+.container{max-width:850px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:800;color:#35d9ff}
+.logo span{color:#fff}
+.back{color:#35d9ff;text-decoration:none;border:1px solid #174c70;padding:10px 14px;border-radius:9px}
+h1{font-size:30px;margin-bottom:10px}
+.subtitle{color:#8995b5;margin-bottom:25px;line-height:1.6}
+.card{background:#101a30;border:1px solid #203451;border-radius:16px;padding:24px;margin-bottom:20px}
+.avatar{width:85px;height:85px;border-radius:50%;background:linear-gradient(135deg,#087cff,#00d5e9);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;margin-bottom:15px}
+.profile-top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.profile-top p{color:#8995b5;margin-top:7px;font-size:13px}
+h2{font-size:19px;margin-bottom:20px}
+label{display:block;color:#aab7d2;font-size:13px;margin:15px 0 8px}
+input,select{width:100%;padding:13px;background:#080f20;color:white;border:1px solid #2b405f;border-radius:9px;outline:none}
+button{border:0;padding:13px 20px;border-radius:9px;background:linear-gradient(90deg,#087cff,#00d5e9);color:white;font-weight:bold;cursor:pointer;margin-top:18px}
+.note{color:#91a3c3;font-size:12px;line-height:1.6;margin-top:12px}
+footer{text-align:center;color:#64728e;font-size:12px;margin:30px 0}
+@media(max-width:600px){body{padding:14px}.card{padding:18px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">SGRY<span>CLIP</span></div>
+ <a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<h1>My Profile</h1>
+<p class="subtitle">Manage your personal information and account preferences.</p>
+
+<section class="card">
+ <div class="profile-top">
+  <div class="avatar" id="avatar">U</div>
+  <div>
+   <h2 id="profileName">Your Profile</h2>
+   <p>SGRYCLIP Member</p>
+  </div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>Personal Information</h2>
+
+ <form id="profileForm">
+  <label for="name">Full Name</label>
+  <input id="name" type="text" placeholder="Enter your full name" required>
+
+  <label for="email">Email Address</label>
+  <input id="email" type="email" placeholder="Enter your email">
+
+  <label for="language">Preferred Language</label>
+  <select id="language">
+   <option value="Hindi + English">Hindi + English</option>
+   <option value="Hindi">Hindi</option>
+   <option value="English">English</option>
+  </select>
+
+  <button type="submit">Save Profile</button>
+  <p class="note" id="message">Profile changes are stored only in this browser demo. Secure account storage requires a backend.</p>
+ </form>
+</section>
+
+<section class="card">
+ <h2>Account Settings</h2>
+ <p class="note">Your login and password security will be managed through the secure authentication backend once connected.</p>
+ <a href="subscription.html" style="color:#35d9ff;display:inline-block;margin-top:18px;text-decoration:none">Manage Subscription →</a>
+</section>
+
+<footer>© 2026 SGRYCLIP · AI Video Clipping Platform</footer>
+</div>
+
+<script>
+const nameInput=document.getElementById("name");
+const emailInput=document.getElementById("email");
+const languageInput=document.getElementById("language");
+const profileName=document.getElementById("profileName");
+const avatar=document.getElementById("avatar");
+const message=document.getElementById("message");
+
+function loadProfile(){
+ nameInput.value=localStorage.getItem("sgry_name")||"";
+ emailInput.value=localStorage.getItem("sgry_email")||"";
+ languageInput.value=localStorage.getItem("sgry_language")||"Hindi + English";
+ updateProfile();
+}
+
+function updateProfile(){
+ const name=nameInput.value.trim()||"Your Profile";
+ profileName.textContent=name;
+ avatar.textContent=name==="Your Profile"?"U":name.charAt(0).toUpperCase();
+}
+
+document.getElementById("profileForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ localStorage.setItem("sgry_name",nameInput.value.trim());
+ localStorage.setItem("sgry_email",emailInput.value.trim());
+ localStorage.setItem("sgry_language",languageInput.value);
+
+ updateProfile();
+ message.textContent="Profile saved in this browser successfully.";
+});
+
+nameInput.addEventListener("input",updateProfile);
+loadProfile();
+</script>
+</body>
+</html>
