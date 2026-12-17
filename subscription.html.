@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription | SGRYCLIP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#070b18;color:#fff;font-family:Arial,sans-serif;padding:22px}
+.container{max-width:1050px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:800;color:#35d9ff}
+.logo span{color:#fff}
+.back{color:#35d9ff;text-decoration:none;border:1px solid #174c70;padding:10px 14px;border-radius:9px}
+h1{font-size:30px;margin-bottom:10px}
+.subtitle{color:#8995b5;margin-bottom:25px;line-height:1.6}
+.card{background:#101a30;border:1px solid #203451;border-radius:16px;padding:23px}
+.current{margin-bottom:30px}
+.current p{color:#9aabc9;font-size:13px;margin-bottom:12px}
+.current h2{color:#35d9ff;font-size:25px;margin-bottom:10px}
+.status{display:inline-block;padding:7px 12px;border-radius:20px;background:#123b35;color:#60e6b2;font-size:12px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.plan{background:#101a30;border:1px solid #203451;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.plan.featured{border-color:#00c9e8}
+.plan h2{font-size:21px;margin-bottom:12px}
+.price{font-size:30px;font-weight:bold;margin-bottom:8px}
+.price span{font-size:13px;color:#8995b5;font-weight:normal}
+.desc{color:#8995b5;font-size:13px;line-height:1.5;min-height:40px}
+ul{list-style:none;margin:22px 0;flex:1}
+li{font-size:13px;color:#c1cde2;margin-bottom:14px}
+li:before{content:"✓ ";color:#35d9ff;font-weight:bold}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:linear-gradient(90deg,#087cff,#00d5e9);color:white;font-weight:bold;cursor:pointer}
+button:disabled{background:#26344b;color:#9aabc9;cursor:not-allowed}
+.note{background:#18243a;padding:15px;border-left:3px solid #00c9e8;border-radius:8px;color:#aebbd5;font-size:13px;line-height:1.6;margin-top:22px}
+#message{color:#35d9ff;font-size:13px;margin-top:15px}
+footer{text-align:center;color:#64728e;font-size:12px;margin:30px 0}
+@media(max-width:750px){.plans{grid-template-columns:1fr}.plan{padding:20px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">SGRY<span>CLIP</span></div>
+ <a class="back" href="dashboard.html">← Dashboard</a>
+</header>
+
+<h1>My Subscription</h1>
+<p class="subtitle">Choose a plan that fits your video creation needs.</p>
+
+<section class="card current">
+ <p>YOUR CURRENT PLAN</p>
+ <h2 id="currentPlan">Free Plan</h2>
+ <span class="status">Demo account</span>
+ <p style="margin-top:15px">Manage your plan and explore available features.</p>
+</section>
+
+<h2 style="margin-bottom:18px">Choose Your Plan</h2>
+
+<section class="plans">
+
+<div class="plan">
+ <h2>Free</h2>
+ <div class="price">₹0 <span>/ forever</span></div>
+ <p class="desc">Try the SGRYCLIP experience.</p>
+ <ul>
+  <li>Basic project dashboard</li>
+  <li>Video upload interface</li>
+  <li>Basic editing interface</li>
+  <li>Limited demo features</li>
+ </ul>
+ <button disabled>Current Free Plan</button>
+</div>
+
+<div class="plan featured">
+ <h2>Monthly</h2>
+ <div class="price">₹399 <span>/ month</span></div>
+ <p class="desc">For regular video creators.</p>
+ <ul>
+  <li>Up to 10 clips per source video (planned)</li>
+  <li>Hindi + English support (planned)</li>
+  <li>Caption and hashtag tools</li>
+  <li>HD export (planned)</li>
+  <li>Priority support (planned)</li>
+ </ul>
+ <button onclick="choosePlan('Monthly')">Choose Monthly</button>
+</div>
+
+<div class="plan">
+ <h2>Yearly</h2>
+ <div class="price">₹4,999 <span>/ year</span></div>
+ <p class="desc">For long-term creators.</p>
+ <ul>
+  <li>All planned Monthly features</li>
+  <li>Yearly subscription</li>
+  <li>HD export (planned)</li>
+  <li>Priority support (planned)</li>
+  <li>Best value option</li>
+ </ul>
+ <button onclick="choosePlan('Yearly')">Choose Yearly</button>
+</div>
+
+</section>
+
+<div class="note">
+ <strong>Note:</strong> Subscription selection is currently a frontend demo. No payment will be charged and no paid access will be activated. Secure payment verification and subscription management require a backend.
+</div>
+
+<p id="message"></p>
+
+<footer>© 2026 SGRYCLIP · AI Video Clipping Platform</footer>
+</div>
+
+<script>
+function choosePlan(plan){
+ localStorage.setItem("sgry_selected_plan",plan);
+ window.location.href="payment.html?plan="+plan.toLowerCase();
+}
+</script>
+</body>
+</html>
