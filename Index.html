@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<meta name="description" content="SGRYCLIP AI Video Clipper. Create engaging short videos with AI.">
+<title>SGRYCLIP | AI Video Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#050b18;
+  --panel:#0b1528;
+  --panel2:#101e35;
+  --blue:#168cff;
+  --cyan:#00e5ff;
+  --text:#f4f8ff;
+  --muted:#91a3bd;
+  --border:rgba(93,166,255,.17);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font-family:inherit;
+}
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+/* BACKGROUND */
+
+body:before {
+  content:"";
+  position:fixed;
+  width:450px;
+  height:450px;
+  background:rgba(0,132,255,.10);
+  filter:blur(120px);
+  top:-150px;
+  left:25%;
+  pointer-events:none;
+  z-index:-1;
+}
+
+body:after {
+  content:"";
+  position:fixed;
+  width:350px;
+  height:350px;
+  background:rgba(0,229,255,.07);
+  filter:blur(120px);
+  bottom:0;
+  right:-100px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* NAVBAR */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(5,11,24,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+nav {
+  height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span {
+  color:var(--cyan);
+  text-shadow:0 0 18px rgba(0,229,255,.5);
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:30px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.nav-links a:hover {
+  color:var(--cyan);
+}
+
+.nav-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* BUTTONS */
+
+.btn {
+  border:1px solid var(--border);
+  padding:12px 19px;
+  border-radius:9px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn-primary {
+  color:#00101d;
+  background:linear-gradient(110deg,var(--cyan),#168cff);
+  border:none;
+  box-shadow:0 0 25px rgba(0,185,255,.22);
+}
+
+.btn-primary:hover {
+  transform:translateY(-3px);
+  box-shadow:0 0 35px rgba(0,185,255,.45);
+}
+
+.btn-outline {
+  color:white;
+  background:rgba(255,255,255,.025);
+}
+
+.btn-outline:hover {
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+/* HERO */
+
+.hero {
+  padding:110px 0 85px;
+  text-align:center;
+}
+
+.hero-tag {
+  display:inline-block;
+  padding:8px 15px;
+  border:1px solid rgba(0,229,255,.3);
+  background:rgba(0,160,255,.07);
+  border-radius:40px;
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  max-width:900px;
+  margin:auto;
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;
+  letter-spacing:-3px;
+  font-weight:900;
+}
+
+.gradient-text {
+  background:linear-gradient(100deg,#fff,#00e5ff,#168cff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hero-description {
+  max-width:630px;
+  margin:24px auto 30px;
+  color:var(--muted);
+  font-size:16px;
+}
+
+.hero-buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:13px;
+}
+
+/* APP PREVIEW */
+
+.preview {
+  max-width:900px;
+  margin:70px auto 0;
+  padding:12px;
+  border-radius:18px;
+  background:linear-gradient(140deg,#132a49,#091325);
+  border:1px solid rgba(0,200,255,.25);
+  box-shadow:0 25px 90px rgba(0,100,255,.13);
+}
+
+.preview-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 12px 18px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.dots {
+  display:flex;
+  gap:6px;
+}
+
+.dots i {
+  width:8px;
+  height:8px;
+  background:#1e8cff;
+  border-radius:50%;
+}
+
+.preview-screen {
+  min-height:290px;
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 40%,rgba(0,130,255,.28),transparent 60%),
+    #071225;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:25px;
+  text-align:center;
+}
+
+.play {
+  width:72px;
+  height:72px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#00101d;
+  background:linear-gradient(135deg,#00e5ff,#168cff);
+  font-size:25px;
+  box-shadow:0 0 35px rgba(0,200,255,.35);
+  margin-bottom:18px;
+}
+
+.preview-screen h3 {
+  font-size:21px;
+}
+
+.preview-screen p {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:7px;
+}
+
+/* STATS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:30px;
+}
+
+.stat {
+  background:rgba(10,25,47,.75);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  color:var(--cyan);
+  font-size:25px;
+}
+
+.stat span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* SECTIONS */
+
+section {
+  padding:80px 0;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.section-heading h2 {
+  font-size:clamp(29px,4vw,43px);
+  font-weight:800;
+  letter-spacing:-1.5px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  margin-top:10px;
+  font-size:14px;
+}
+
+/* FEATURES */
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.feature-card {
+  padding:27px;
+  background:linear-gradient(145deg,#101f37,#091426);
+  border:1px solid var(--border);
+  border-radius:15px;
+  transition:.3s;
+}
+
+.feature-card:hover {
+  transform:translateY(-6px);
+  border-color:rgba(0,229,255,.55);
+  box-shadow:0 12px 35px rgba(0,100,255,.12);
+}
+
+.feature-icon {
+  width:49px;
+  height:49px;
+  display:grid;
+  place-items:center;
+  background:rgba(0,153,255,.12);
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:12px;
+  font-size:23px;
+  margin-bottom:19px;
+}
+
+.feature-card h3 {
+  font-size:17px;
+  margin-bottom:9px;
+}
+
+.feature-card p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* PRICING */
+
+.pricing {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.price-card {
+  position:relative;
+  padding:29px;
+  background:linear-gradient(150deg,#101e34,#091323);
+  border:1px solid var(--border);
+  border-radius:17px;
+}
+
+.price-card.popular {
+  border-color:var(--cyan);
+  box-shadow:0 0 35px rgba(0,180,255,.12);
+}
+
+.popular-label {
+  position:absolute;
+  top:-13px;
+  right:20px;
+  background:var(--cyan);
+  color:#00101d;
+  padding:5px 12px;
+  font-size:10px;
+  font-weight:900;
+  border-radius:20px;
+}
+
+.price-card h3 {
+  font-size:19px;
+}
+
+.price {
+  font-size:39px;
+  font-weight:900;
+  margin:13px 0 5px;
+}
+
+.price small {
+  font-size:12px;
+  font-weight:400;
+  color:var(--muted);
+}
+
+.price-card .description {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.price-card ul {
+  list-style:none;
+  margin:23px 0;
+}
+
+.price-card li {
+  color:#bdcce0;
+  padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:12px;
+}
+
+.price-card li:before {
+  content:"✓ ";
+  color:var(--cyan);
+  font-weight:900;
+}
+
+.price-card .btn {
+  width:100%;
+}
+
+/* CTA */
+
+.cta {
+  text-align:center;
+  padding:65px 20px;
+  border-radius:20px;
+  border:1px solid rgba(0,229,255,.23);
+  background:
+    radial-gradient(ellipse at top,rgba(0,140,255,.23),transparent 70%),
+    #0a1528;
+}
+
+.cta h2 {
+  font-size:clamp(27px,4vw,40px);
+}
+
+.cta p {
+  color:var(--muted);
+  margin:13px 0 25px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--border);
+  padding:35px 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.footer-links {
+  margin:16px 0;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.footer-links a:hover {
+  color:var(--cyan);
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+  .nav-links {
+    display:none;
+  }
+
+  .features,
+  .pricing {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero {
+    padding:80px 0 60px;
+  }
+
+  .hero h1 {
+    letter-spacing:-1.5px;
+  }
+}
+
+@media(max-width:550px) {
+  .features,
+  .pricing {
+    grid-template-columns:1fr;
+  }
+
+  nav {
+    height:68px;
+  }
+
+  .logo {
+    font-size:21px;
+  }
+
+  .nav-actions .btn {
+    padding:9px 12px;
+    font-size:11px;
+  }
+
+  .hero-description {
+    font-size:14px;
+  }
+
+  .stats {
+    gap:8px;
+  }
+
+  .stat {
+    padding:13px 5px;
+  }
+
+  .stat strong {
+    font-size:20px;
+  }
+
+  .stat span {
+    font-size:10px;
+  }
+
+  section {
+    padding:60px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="index.html" class="logo">SGRY<span>CLIP</span></a>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+
+    <div class="hero-tag">✦ NEXT-GENERATION AI VIDEO STUDIO</div>
+
+    <h1>
+      Create Amazing Videos
+      <span class="gradient-text">With AI Power.</span>
+    </h1>
+
+    <p class="hero-description">
+      Turn your long videos into engaging short clips.
+      Discover interesting moments, generate captions,
+      add subtitles and edit with SGRYCLIP AI.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="register.html" class="btn btn-primary">
+        Start Creating Free →
+      </a>
+      <a href="#features" class="btn btn-outline">
+        Explore Features
+      </a>
+    </div>
+
+    <div class="preview">
+      <div class="preview-top">
+        <span>SGRYCLIP AI STUDIO</span>
+        <div class="dots">
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="preview-screen">
+        <div class="play">▶</div>
+        <h3>Your AI Video Creation Studio</h3>
+        <p>Upload your video and let AI discover the best moments.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong>AI</strong>
+        <span>Smart Detection</span>
+      </div>
+      <div class="stat">
+        <strong>10</strong>
+        <span>Clips Per Video*</span>
+      </div>
+      <div class="stat">
+        <strong>2</strong>
+        <span>Languages</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Powerful AI Features</h2>
+      <p>Everything creators need in one intelligent platform.</p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Moment Detection</h3>
+        <p>AI analyses your video and identifies engaging moments for potential short clips.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎬</div>
+        <h3>10 Clips Generator</h3>
+        <p>Generate up to 10 clips from one video with eligible premium plans.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Auto Subtitles</h3>
+        <p>Create Hindi and English subtitles for your video content.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>AI Captions</h3>
+        <p>Generate engaging captions for your social media content.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">#️⃣</div>
+        <h3>Smart Hashtags</h3>
+        <p>Get relevant hashtag suggestions for your selected clips.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Premium Video Editor</h3>
+        <p>Customize your clips with text, templates, crop and editing tools.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Choose Your Plan</h2>
+      <p>Start free. Upgrade whenever you are ready.</p>
+    </div>
+
+    <div class="pricing">
+
+      <div class="price-card">
+        <h3>Free</h3>
+        <div class="price">₹0 <small>/ forever</small></div>
+        <p class="description">Explore basic AI tools.</p>
+
+        <ul>
+          <li>Limited video processing</li>
+          <li>Basic clip generation</li>
+          <li>Basic subtitles</li>
+          <li>Standard export</li>
+        </ul>
+
+        <a href="register.html" class="btn btn-outline">Start Free</a>
+      </div>
+
+      <div class="price-card popular">
+        <div class="popular-label">POPULAR</div>
+        <h3>Monthly Premium</h3>
+        <div class="price">₹399 <small>/ month</small></div>
+        <p class="description">For regular video creators.</p>
+
+        <ul>
+          <li>Up to 10 clips per video</li>
+          <li>AI moment detection</li>
+          <li>Hindi + English subtitles</li>
+          <li>AI captions and hashtags</li>
+          <li>Premium editing templates</li>
+          <li>HD export</li>
+        </ul>
+
+        <a href="register.html?plan=monthly" class="btn btn-primary">Choose Monthly</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Yearly Premium</h3>
+        <div class="price">₹4,999 <small>/ year</small></div>
+        <p class="description">For long-term creators.</p>
+
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>Up to 10 clips per video</li>
+          <li>Advanced editing tools</li>
+          <li>Priority processing</li>
+          <li>Project history</li>
+          <li>Premium support</li>
+        </ul>
+
+        <a href="register.html?plan=yearly" class="btn btn-primary">Choose Yearly</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="cta">
+      <h2>Your Next Video Starts Here.</h2>
+      <p>Join SGRYCLIP and create smarter with AI.</p>
+      <a href="register.html" class="btn btn-primary">
+        Create Your Free Account →
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo">SGRY<span>CLIP</span></a>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+    </div>
+
+    <p>AI-powered video creation platform.</p>
+    <p>© 2026 SGRYCLIP. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
