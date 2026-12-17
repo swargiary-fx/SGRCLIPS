@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Hashtag Generator | SGRYCLIP</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#080d1b;color:#f4f7ff;padding:18px}
+.container{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:800;color:#16c9ed;text-decoration:none}
+.back{color:#a9b7d0;text-decoration:none;font-size:14px}
+h1{font-size:28px;margin-bottom:9px}
+.intro{color:#91a0bc;font-size:14px;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:#101b30;border:1px solid #263956;border-radius:15px;padding:20px}
+h2{font-size:17px;margin-bottom:18px}
+label{display:block;font-size:13px;color:#b5c4dd;margin:16px 0 8px}
+input,select{
+width:100%;padding:12px;background:#091529;color:white;
+border:1px solid #304563;border-radius:8px;outline:none
+}
+button{cursor:pointer}
+.primary{
+width:100%;padding:14px;border:0;border-radius:9px;
+background:linear-gradient(90deg,#087df0,#11c7ed);
+color:white;font-weight:bold;margin-top:15px
+}
+.secondary{
+padding:11px 14px;background:#172741;color:#20cfff;
+border:1px solid #304563;border-radius:8px
+}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#091529;padding:15px;border:1px solid #263956;border-radius:10px;text-align:center}
+.stat strong{display:block;color:#20cfff;font-size:22px;margin-bottom:5px}
+.stat span{font-size:11px;color:#91a0bc}
+.tag-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.tag{
+background:#142c49;border:1px solid #23618b;color:#55dafa;
+border-radius:20px;padding:9px 12px;font-size:13px;
+}
+.tag button{border:0;background:none;color:inherit;margin-left:5px}
+.output{background:#091529;border:1px solid #263956;border-radius:10px;padding:16px;margin-top:20px}
+.output p{color:#a9b7d0;font-size:13px;line-height:1.7;word-break:break-word}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.status{font-size:13px;color:#ffd27d;margin-top:14px;line-height:1.6}
+@media(max-width:750px){.layout{grid-template-columns:1fr}body{padding:13px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<a href="index.html" class="logo">SGRYCLIP</a>
+<a href="clips.html" class="back">← Back to Clips</a>
+</header>
+
+<h1>AI Hashtag Generator</h1>
+<p class="intro">Discover relevant hashtags for your video content.</p>
+
+<div class="layout">
+
+<section class="panel">
+<h2>Generator Settings</h2>
+
+<label for="topic">Video Topic</label>
+<input id="topic" placeholder="Example: Motivational podcast">
+
+<label for="keywords">Keywords</label>
+<input id="keywords" placeholder="Example: success, mindset, motivation">
+
+<label for="language">Language</label>
+<select id="language">
+<option value="English">English</option>
+<option value="Hindi">Hindi</option>
+<option value="Hinglish">Hinglish</option>
+</select>
+
+<label for="platform">Platform</label>
+<select id="platform">
+<option>Instagram Reels</option>
+<option>YouTube Shorts</option>
+<option>Facebook Reels</option>
+</select>
+
+<label for="count">Number of Hashtags</label>
+<select id="count">
+<option value="10">10 Hashtags</option>
+<option value="15">15 Hashtags</option>
+<option value="20">20 Hashtags</option>
+<option value="30">30 Hashtags</option>
+</select>
+
+<button class="primary" id="generateBtn">✨ Generate Hashtags</button>
+
+<p class="status" id="status">
+Demo generator. Live trend analysis requires an AI backend and platform data.
+</p>
+</section>
+
+<section class="panel">
+<h2>Your Hashtag Results</h2>
+
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>
+<span>Total Tags</span>
+</div>
+<div class="stat">
+<strong id="selected">0</strong>
+<span>Selected</span>
+</div>
+<div class="stat">
+<strong>3</strong>
+<span>Platforms</span>
+</div>
+</div>
+
+<h3 style="font-size:14px">Suggested Hashtags</h3>
+<div class="tag-list" id="tagList">
+<p style="color:#91a0bc;font-size:13px">
+Your generated hashtags will appear here.
+</p>
+</div>
+
+<div class="output">
+<h3 style="font-size:14px;margin-bottom:12px">Copy Ready Hashtags</h3>
+<p id="output">No hashtags generated yet.</p>
+<div class="actions">
+<button class="secondary" id="copyBtn">Copy Selected</button>
+<button class="secondary" id="downloadBtn">Download TXT</button>
+</div>
+</div>
+
+</section>
+</div>
+</div>
+
+<script>
+const topic=document.getElementById("topic");
+const keywords=document.getElementById("keywords");
+const tagList=document.getElementById("tagList");
+const output=document.getElementById("output");
+const status=document.getElementById("status");
+
+let tags=[];
+
+function makeTag(text){
+return "#"+text.toLowerCase()
+.replace(/[^a-z0-9]/g,"");
+}
+
+function updateOutput(){
+const selected=[...document.querySelectorAll(".tag input:checked")]
+.map(input=>input.value);
+
+document.getElementById("selected").textContent=selected.length;
+output.textContent=selected.join(" ")||"No hashtags selected.";
+}
+
+document.getElementById("generateBtn").addEventListener("click",()=>{
+const subject=topic.value.trim();
+if(!subject){
+status.textContent="Please enter your video topic first.";
+return;
+}
+
+const words=subject.toLowerCase().split(/\s+/);
+const extra=keywords.value.toLowerCase().split(",");
+const language=document.getElementById("language").value;
+const platform=document.getElementById("platform").value;
+const count=Number(document.getElementById("count").value);
+
+let suggestions=[
+"sgryclip","viral","trending","shortvideo","reels",
+"contentcreator","videooftheday","explore","shorts",
+"creativecontent","newvideo","digitalcreator"
+];
+
+if(language==="Hindi"){
+suggestions.push("hindicontent","hindivideo","hindicreator","hindishorts");
+}else if(language==="Hinglish"){
+suggestions.push("hinglish","desicontent","indiancreator","desivideo");
+}else{
+suggestions.push("englishcontent","creatorcommunity","videocreator");
+}
+
+if(platform==="YouTube Shorts")suggestions.push("youtubeshorts","shortsfeed");
+if(platform==="Instagram Reels")suggestions.push("instagramreels","reelitfeelit");
+if(platform==="Facebook Reels")suggestions.push("facebookreels","reelsvideo");
+
+const topicTags=words.filter(word=>word.length>2);
+const keywordTags=extra.filter(word=>word.trim().length>0);
+
+tags=[...new Set([
+...topicTags.map(makeTag),
+...keywordTags.map(makeTag),
+...suggestions.map(makeTag)
+])].slice(0,count);
+
+tagList.innerHTML="";
+
+tags.forEach((tag,index)=>{
+const label=document.createElement("label");
+label.className="tag";
+
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.value=tag;
+checkbox.checked=true;
+checkbox.addEventListener("change",updateOutput);
+
+label.append(checkbox,document.createTextNode(" "+tag));
+tagList.appendChild(label);
+});
+
+document.getElementById("total").textContent=tags.length;
+updateOutput();
+
+status.textContent="Sample hashtags created for "+platform+
+". These are suggestions, not verified live trending tags.";
+});
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+const selected=[...document.querySelectorAll(".tag input:checked")]
+.map(input=>input.value).join(" ");
+
+if(!selected){
+status.textContent="Generate and select hashtags first.";
+return;
+}
+
+try{
+await navigator.clipboard.writeText(selected);
+status.textContent="Selected hashtags copied successfully.";
+}catch(e){
+status.textContent="Copy unavailable. Please select and copy manually.";
+}
+});
+
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+const selected=[...document.querySelectorAll(".tag input:checked")]
+.map(input=>input.value).join(" ");
+
+if(!selected){
+status.textContent="Select hashtags first.";
+return;
+}
+
+const blob=new Blob([selected],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="sgryclip-hashtags.txt";
+a.click();
+URL.revokeObjectURL(url);
+
+status.textContent="Hashtag file downloaded.";
+});
+</script>
+</body>
+</html>
