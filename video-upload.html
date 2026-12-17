@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Video | SGRYCLIP</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #080d1b;
+      color: #f4f7ff;
+      padding: 25px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #20cfff;
+      font-size: 25px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .back {
+      color: #a9b7d0;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .heading {
+      margin-bottom: 25px;
+    }
+
+    .heading h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .heading p {
+      color: #91a0bc;
+      line-height: 1.6;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #111c33, #0c1427);
+      border: 1px solid #243756;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 15px 45px #0005;
+    }
+
+    .upload-area {
+      border: 2px dashed #247cb5;
+      background: #0b1a30;
+      border-radius: 17px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .upload-area:hover {
+      border-color: #20d5ff;
+      background: #10233e;
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .upload-area h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .upload-area p {
+      color: #91a0bc;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .browse {
+      margin-top: 18px;
+      padding: 12px 24px;
+      background: linear-gradient(90deg, #087df0, #11c7ed);
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #videoInput {
+      display: none;
+    }
+
+    .file-info {
+      display: none;
+      margin-top: 22px;
+      background: #101f38;
+      border: 1px solid #25415f;
+      border-radius: 13px;
+      padding: 16px;
+    }
+
+    .file-name {
+      overflow-wrap: anywhere;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .file-size {
+      color: #91a0bc;
+      font-size: 13px;
+    }
+
+    video {
+      display: none;
+      width: 100%;
+      max-height: 350px;
+      margin-top: 18px;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .remove {
+      margin-top: 12px;
+      color: #ff8585;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .note {
+      margin-top: 22px;
+      color: #8d9bb5;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .continue {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #087df0, #11c7ed);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      opacity: .5;
+    }
+
+    .continue:enabled {
+      opacity: 1;
+    }
+
+    .message {
+      margin-top: 15px;
+      color: #ffd27d;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media(max-width: 600px) {
+      body { padding: 17px; }
+      .card { padding: 18px; }
+      .heading h1 { font-size: 25px; }
+      .upload-area { min-height: 230px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header class="top">
+      <a class="logo" href="index.html">SGRYCLIP</a>
+      <a class="back" href="create-project.html">← Back to project</a>
+    </header>
+
+    <section class="heading">
+      <h1>Upload Your Video</h1>
+      <p>Select a video from your device. Preview it before continuing.</p>
+    </section>
+
+    <section class="card">
+      <label class="upload-area" for="videoInput">
+        <div class="upload-icon">☁️</div>
+        <h2>Drop your video here</h2>
+        <p>Choose a video file from your phone or computer.</p>
+        <span class="browse">Browse Video</span>
+        <p style="margin-top:15px">Supported formats: MP4, MOV, WEBM</p>
+      </label>
+
+      <input
+        type="file"
+        id="videoInput"
+        accept="video/mp4,video/quicktime,video/webm"
+      >
+
+      <div class="file-info" id="fileInfo">
+        <div class="file-name" id="fileName"></div>
+        <div class="file-size" id="fileSize"></div>
+        <video id="videoPreview" controls></video>
+        <button class="remove" id="removeBtn" type="button">
+          Remove video
+        </button>
+      </div>
+
+      <p class="note">
+        Please upload only videos you own or have permission to process.
+        Your selected video is previewed in your browser. It is not uploaded
+        to a server yet.
+      </p>
+
+      <button class="continue" id="continueBtn" disabled>
+        Continue →
+      </button>
+
+      <p class="message" id="message"></p>
+    </section>
+  </main>
+
+  <script>
+    const input = document.getElementById("videoInput");
+    const fileInfo = document.getElementById("fileInfo");
+    const fileName = document.getElementById("fileName");
+    const fileSize = document.getElementById("fileSize");
+    const preview = document.getElementById("videoPreview");
+    const removeBtn = document.getElementById("removeBtn");
+    const continueBtn = document.getElementById("continueBtn");
+    const message = document.getElementById("message");
+
+    let videoUrl = null;
+
+    input.addEventListener("change", () => {
+      const file = input.files[0];
+      message.textContent = "";
+
+      if (!file) return;
+
+      const allowedTypes = [
+        "video/mp4",
+        "video/quicktime",
+        "video/webm"
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        message.textContent = "Please select an MP4, MOV or WEBM video.";
+        input.value = "";
+        return;
+      }
+
+      if (file.size > 500 * 1024 * 1024) {
+        message.textContent = "This demo allows files up to 500 MB.";
+        input.value = "";
+        return;
+      }
+
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+
+      videoUrl = URL.createObjectURL(file);
+
+      fileName.textContent = file.name;
+      fileSize.textContent =
+        "Size: " + (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+      preview.src = videoUrl;
+      preview.style.display = "block";
+      fileInfo.style.display = "block";
+      continueBtn.disabled = false;
+    });
+
+    removeBtn.addEventListener("click", () => {
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+
+      videoUrl = null;
+      input.value = "";
+      preview.pause();
+      preview.removeAttribute("src");
+      preview.load();
+      preview.style.display = "none";
+      fileInfo.style.display = "none";
+      continueBtn.disabled = true;
+      message.textContent = "";
+    });
+
+    continueBtn.addEventListener("click", () => {
+      message.textContent =
+        "Video preview ready. Server upload and AI processing will be connected in the backend.";
+    });
+  </script>
+
+</body>
+</html>
