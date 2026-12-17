@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Preview | SGRYCLIP</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#080d1b;color:#f4f7ff;padding:18px}
+.container{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.logo{font-size:25px;font-weight:800;color:#16c9ed;text-decoration:none}
+.back{color:#a9b7d0;text-decoration:none;font-size:14px}
+h1{font-size:28px;margin-bottom:9px}
+.intro{color:#91a0bc;font-size:14px;margin-bottom:25px}
+.layout{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.panel{background:#101b30;border:1px solid #263956;border-radius:15px;padding:20px}
+h2{font-size:17px;margin-bottom:18px}
+.screen{background:#050b17;border:1px solid #263956;border-radius:12px;min-height:450px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#video{width:100%;max-height:600px;display:none;background:#000}
+.placeholder{text-align:center;padding:25px;color:#91a0bc}
+.placeholder span{font-size:55px;display:block;margin-bottom:15px}
+label{display:block;color:#b5c4dd;font-size:13px;margin:17px 0 8px}
+input,select{width:100%;padding:12px;background:#091529;color:white;border:1px solid #304563;border-radius:8px}
+button{cursor:pointer}
+.primary{width:100%;padding:14px;background:linear-gradient(90deg,#087df0,#11c7ed);color:white;border:0;border-radius:9px;font-weight:bold;margin-top:16px}
+.secondary{padding:11px 14px;background:#172741;color:#20cfff;border:1px solid #304563;border-radius:8px}
+.info{margin-top:18px;padding:15px;background:#091529;border:1px solid #263956;border-radius:10px;color:#a9b7d0;font-size:13px;line-height:1.7}
+.status{color:#ffd27d;font-size:13px;line-height:1.6;margin-top:15px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.screen{min-height:300px}body{padding:13px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<a href="index.html" class="logo">SGRYCLIP</a>
+<a href="clips.html" class="back">← Back to Clips</a>
+</header>
+
+<h1>Premium Video Preview</h1>
+<p class="intro">Watch and review your video before exporting.</p>
+
+<div class="layout">
+
+<section class="panel">
+<h2>Video Player</h2>
+
+<div class="screen">
+<div class="placeholder" id="placeholder">
+<span>🎬</span>
+<h3>Your Video Preview</h3>
+<p style="margin-top:9px;font-size:13px">Upload a video to start previewing.</p>
+</div>
+<video id="video" controls playsinline></video>
+</div>
+
+<label for="videoInput">Choose Video</label>
+<input type="file" id="videoInput" accept="video/*">
+
+<p class="status" id="status">No video selected yet.</p>
+</section>
+
+<aside class="panel">
+<h2>Preview Settings</h2>
+
+<label for="quality">Preview Quality</label>
+<select id="quality">
+<option value="auto">Auto</option>
+<option value="high">High</option>
+<option value="medium">Medium</option>
+</select>
+
+<label for="speed">Playback Speed</label>
+<select id="speed">
+<option value="1">1x Normal</option>
+<option value="0.5">0.5x Slow</option>
+<option value="0.75">0.75x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2x Fast</option>
+</select>
+
+<label for="ratio">Aspect Ratio</label>
+<select id="ratio">
+<option value="9/16">9:16 Vertical</option>
+<option value="1/1">1:1 Square</option>
+<option value="16/9">16:9 Landscape</option>
+</select>
+
+<label for="volume">Volume</label>
+<input type="range" id="volume" min="0" max="100" value="100">
+
+<button class="primary" id="playBtn">▶ Play Video</button>
+<button class="secondary" id="pauseBtn" style="width:100%;margin-top:10px">Ⅱ Pause Video</button>
+
+<div class="info">
+<strong>Preview information</strong>
+<p id="videoName" style="margin-top:8px">Video: Not selected</p>
+<p id="duration">Duration: --</p>
+<p id="dimensions">Resolution: --</p>
+</div>
+
+<p class="status">
+Preview settings affect browser playback and display only. They do not export or modify the original video.
+</p>
+</aside>
+
+</div>
+</div>
+
+<script>
+const input=document.getElementById("videoInput");
+const video=document.getElementById("video");
+const placeholder=document.getElementById("placeholder");
+const status=document.getElementById("status");
+
+let videoUrl=null;
+
+input.addEventListener("change",()=>{
+const file=input.files[0];
+if(!file)return;
+
+if(!file.type.startsWith("video/")){
+status.textContent="Please select a valid video file.";
+input.value="";
+return;
+}
+
+if(videoUrl)URL.revokeObjectURL(videoUrl);
+
+videoUrl=URL.createObjectURL(file);
+video.src=videoUrl;
+video.style.display="block";
+placeholder.style.display="none";
+
+document.getElementById("videoName").textContent="Video: "+file.name;
+status.textContent="Video loaded successfully.";
+
+video.onloadedmetadata=()=>{
+document.getElementById("duration").textContent=
+"Duration: "+video.duration.toFixed(1)+" seconds";
+
+document.getElementById("dimensions").textContent=
+"Resolution: "+video.videoWidth+" × "+video.videoHeight;
+};
+});
+
+document.getElementById("speed").addEventListener("change",e=>{
+video.playbackRate=Number(e.target.value);
+});
+
+document.getElementById("volume").addEventListener("input",e=>{
+video.volume=Number(e.target.value)/100;
+});
+
+document.getElementById("ratio").addEventListener("change",e=>{
+const screen=document.querySelector(".screen");
+screen.style.aspectRatio=e.target.value;
+});
+
+document.getElementById("playBtn").addEventListener("click",()=>{
+if(!video.src){
+status.textContent="Please select a video first.";
+return;
+}
+video.play();
+});
+
+document.getElementById("pauseBtn").addEventListener("click",()=>{
+video.pause();
+});
+
+document.getElementById("quality").addEventListener("change",()=>{
+status.textContent=
+"Preview quality selection saved. Actual video resolution conversion requires backend processing.";
+});
+</script>
+</body>
+</html>
